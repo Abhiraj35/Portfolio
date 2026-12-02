@@ -50,7 +50,7 @@ export default function ProjectsPage() {
             </h2>
           </div>
 
-          <ProjectList projects={projects} />
+          <ProjectList projects={projects} prioritizeFirstRow />
         </div>
       </div>
     </Container>

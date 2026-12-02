@@ -54,9 +54,11 @@ export default function Hero() {
       <div className="flex items-center gap-4">
         <Image
           src={avatar}
-          alt="hero"
+          alt={`${name} — ${title}`}
           width={100}
           height={100}
+          sizes="56px"
+          priority
           className="size-14 rounded-xl border border-neutral-200 dark:border-neutral-800 object-cover"
         />
         <div>
@@ -70,7 +72,7 @@ export default function Hero() {
         <div>
           <span className="hero-meta-label">LOCATION</span>
           <div className="flex items-center gap-1.5 text-sm text-foreground mt-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" className="size-3.5 text-secondary" fill="currentColor" viewBox="0 0 256 256">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5 text-secondary" fill="currentColor" viewBox="0 0 256 256">
               <path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/>
             </svg>
             <span>{location}</span>
@@ -80,7 +82,7 @@ export default function Hero() {
         <div>
           <span className="hero-meta-label">EMAIL</span>
           <div className="flex items-center gap-1.5 text-sm text-foreground mt-0.5">
-            <svg xmlns="http://www.w3.org/2000/svg" className="size-3.5 text-secondary" fill="currentColor" viewBox="0 0 256 256">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" className="size-3.5 text-secondary" fill="currentColor" viewBox="0 0 256 256">
               <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
             </svg>
             <Link href={`mailto:${email}`} className="hover:underline">
@@ -120,15 +122,18 @@ export default function Hero() {
       </div>
 
       {/* Social Links */}
-      <div className="mt-6 flex items-center gap-3">
+      <div className="mt-6 flex items-center gap-1.5">
         {socialLinks.map((link) => (
           <Tooltip key={link.name} delayDuration={0}>
             <TooltipTrigger asChild>
               <Link
                 href={link.href}
-                className="text-secondary hover:text-foreground transition-colors"
+                aria-label={link.name}
+                className="inline-flex size-10 items-center justify-center rounded-md text-secondary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                <span className="size-5 block">{link.icon}</span>
+                <span aria-hidden="true" className="size-5 block">
+                  {link.icon}
+                </span>
               </Link>
             </TooltipTrigger>
             <TooltipContent>

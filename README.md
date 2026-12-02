@@ -2,7 +2,7 @@
 
 A high-performance personal portfolio built with Next.js, focused on clear storytelling, technical depth, and measurable outcomes.
 
-![Portfolio Landing Page](./public/project/portfolio.png)
+![Portfolio Landing Page](./public/project/portfolio.webp)
 
 ## Overview
 

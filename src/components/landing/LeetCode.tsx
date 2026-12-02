@@ -144,7 +144,8 @@ export default function LeetCode() {
                         </p>
                     )}
                 </div>
-                {/* Content */}
+                {/* Content: min-height reserves space so the async calendar does not shift the page. */}
+                <div className="min-h-[248px]">
                 {isLoading ? (
                     <div className="flex items-center justify-center py-16">
                         <div className="text-center">
@@ -203,6 +204,7 @@ export default function LeetCode() {
                         </div>
                     </div>
                 )}
+                </div>
             </div>
         </Container>
     );

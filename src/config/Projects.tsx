@@ -17,7 +17,7 @@ export const projects: Project[] = [
     title: 'TypeWing',
     description:
       'A minimalist, high-performance typing test and real-time multiplayer racing platform. Race up to 8 players in live Socket.IO rooms with stroke-by-stroke WPM analytics, dynamic virtual keyboards, and mechanical switch soundscapes.',
-    image: '/project/typewing.png',
+    image: '/project/typewing.webp',
     link: 'https://type-wing.vercel.app',
     github: 'https://github.com/Abhiraj35/TypeWing',
     technologies: [
@@ -36,7 +36,7 @@ export const projects: Project[] = [
   title: 'bextool',
   description:
     'An open-source CLI that scaffolds production-ready starter apps for frontend, backend, full-stack, mobile, browser extensions, and more.',
-  image: '/project/bextool.png', 
+  image: '/project/bextool.webp', 
   link: 'https://bextool.tech',
   github: 'https://github.com/bextool-cli/bextool',
   technologies: [
@@ -55,7 +55,7 @@ export const projects: Project[] = [
     title: 'Flux-Private Chat App',
     description:
       'A secure, real-time messaging platform featuring ephemeral chatrooms that automatically self-destruct after 10 minutes.',
-    image: '/project/flux.png',
+    image: '/project/flux.webp',
     link: 'https://flux-chat-app.vercel.app',
     github: 'https://github.com/Abhiraj35/Real-time-chat-app',
     technologies: [
@@ -73,7 +73,7 @@ export const projects: Project[] = [
     title: 'InkHive',
     description:
       'A multi-agent AI content platform that turns a single topic or article into blog posts, social content, email newsletters, and SEO metadata. Specialized agents research, write, optimize, and prepare assets for publishing.',
-    image: '/project/inkhive.png',
+    image: '/project/inkhive.webp',
     link: 'https://ink-hive-pearl.vercel.app',
     github: 'https://github.com/Abhiraj35/InkHive',
     technologies: [
@@ -92,7 +92,7 @@ export const projects: Project[] = [
     title: 'GitTutorial',
     description:
       'A Git tutorial built with React.js, JavaScript, and Tailwind CSS Gemini SDK.',
-    image: '/project/git-tutorial.png',
+    image: '/project/git-tutorial.webp',
     link: 'https://git-tutorials.netlify.app',
     github: 'https://github.com/Abhiraj35/GitTutorial',
     technologies: [

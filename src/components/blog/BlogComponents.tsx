@@ -3,6 +3,15 @@ import React from 'react';
 
 import { CodeCopyButton } from './CodeCopyButton';
 
+// Content images live in /public and are authored without dimensions in MDX.
+// Recording their real dimensions here keeps the intrinsic aspect ratio intact,
+// which prevents layout shift and distortion once next/image optimizes them.
+const contentImageDimensions: Record<string, { width: number; height: number }> =
+  {
+    '/blog/client-server-tiers.webp': { width: 1600, height: 365 },
+    '/blog/client-server-flow.webp': { width: 1600, height: 230 },
+  };
+
 export const BlogComponents = {
   // Override default image component
   img: ({
@@ -13,16 +22,26 @@ export const BlogComponents = {
     src: string;
     alt: string;
     [key: string]: unknown;
-  }) => (
-    <Image
-      src={src}
-      alt={alt}
-      width={800}
-      height={400}
-      className="rounded-lg"
-      {...props}
-    />
-  ),
+  }) => {
+    const dimensions = contentImageDimensions[src] ?? {
+      width: 1600,
+      height: 900,
+    };
+
+    return (
+      <Image
+        src={src}
+        alt={alt}
+        width={dimensions.width}
+        height={dimensions.height}
+        sizes="(min-width: 896px) 896px, 100vw"
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full rounded-lg"
+        {...props}
+      />
+    );
+  },
   // Custom heading with better styling
   h1: ({
     children,

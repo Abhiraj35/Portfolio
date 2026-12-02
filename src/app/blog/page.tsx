@@ -44,7 +44,7 @@ export default function BlogPage() {
             <h2 className="text-2xl font-semibold">Latest Posts</h2>
           </div>
 
-          <BlogList posts={posts} />
+          <BlogList posts={posts} prioritizeFirstRow />
         </div>
       </div>
     </Container>

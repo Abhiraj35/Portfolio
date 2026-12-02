@@ -5,9 +5,15 @@ import { BlogCard } from './BlogCard';
 interface BlogListProps {
   posts: BlogPostPreview[];
   className?: string;
+  /** Prioritize the first row of images when the list is above the fold. */
+  prioritizeFirstRow?: boolean;
 }
 
-export function BlogList({ posts, className = '' }: BlogListProps) {
+export function BlogList({
+  posts,
+  className = '',
+  prioritizeFirstRow = false,
+}: BlogListProps) {
   if (posts.length === 0) {
     return (
       <div className="flex min-h-[400px] flex-col items-center justify-center space-y-4 text-center">
@@ -21,8 +27,12 @@ export function BlogList({ posts, className = '' }: BlogListProps) {
 
   return (
     <div className={`grid gap-6 md:grid-cols-2 lg:grid-cols-2 ${className}`}>
-      {posts.map((post) => (
-        <BlogCard key={post.slug} post={post} />
+      {posts.map((post, index) => (
+        <BlogCard
+          key={post.slug}
+          post={post}
+          priority={prioritizeFirstRow && index === 0}
+        />
       ))}
     </div>
   );

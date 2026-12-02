@@ -50,6 +50,8 @@ async function fetchUserCalendar(username: string, year: number) {
                 }
             `,
       }),
+      // The client revalidates on demand; the response itself is cached at the
+      // edge via the Cache-Control header below, so skip the data cache here.
       cache: "no-store",
       signal: controller.signal,
     });
@@ -108,11 +110,19 @@ export async function GET(request: NextRequest) {
         (item) => item.difficulty === "All",
       )?.count ?? 0;
 
-    return NextResponse.json({
-      status: "success",
-      totalSolved,
-      submissionCalendar: mergedCalendar,
-    });
+    return NextResponse.json(
+      {
+        status: "success",
+        totalSolved,
+        submissionCalendar: mergedCalendar,
+      },
+      {
+        headers: {
+          "Cache-Control":
+            "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+        },
+      },
+    );
   } catch (error) {
     console.error("Failed to fetch LeetCode data:", error);
     if (error instanceof Error && error.name === "AbortError") {

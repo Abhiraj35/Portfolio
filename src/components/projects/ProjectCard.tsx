@@ -23,9 +23,11 @@ import Website from '../svgs/Website';
 
 interface ProjectCardProps {
   project: Project;
+  /** Set for cards in the initial viewport so the LCP image is not lazy-loaded. */
+  priority?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, priority = false }: ProjectCardProps) {
   const [dialogOpen, setDialogOpen] = useState<boolean>(false);
 
   // Link target: if case study exists, link to it; otherwise directly link to live demo
@@ -44,7 +46,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           alt={project.title}
           width={1280}
           height={800}
-          priority={false}
+          sizes="(min-width: 768px) 24rem, calc(100vw - 3rem)"
+          quality={75}
+          priority={priority}
+          fetchPriority={priority ? 'high' : 'auto'}
         />
 
         {/* Crisp inner border ring */}

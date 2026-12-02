@@ -45,11 +45,15 @@ export async function generateMetadata({
 
   const { title, description, image } = caseStudy.frontmatter;
 
+  const url = `${siteConfig.url}/projects/${slug}`;
+
   return {
     metadataBase: new URL(siteConfig.url),
     title: `${title} - Project Case Study`,
     description,
+    alternates: { canonical: url },
     openGraph: {
+      url,
       title: `${title} - Project Case Study`,
       description,
       images: [image],
@@ -76,9 +80,30 @@ export default async function ProjectCaseStudyPage({
 
   const navigation = await getProjectNavigation(slug);
   const relatedProjects = await getRelatedProjectCaseStudies(slug, 2);
+  const { title, description, image, technologies, live } =
+    caseStudy.frontmatter;
+
+  const projectSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: title,
+    description,
+    image: `${siteConfig.url}${image}`,
+    url: live || `${siteConfig.url}/projects/${slug}`,
+    keywords: technologies?.join(', '),
+    author: {
+      '@type': 'Person',
+      name: siteConfig.author.name,
+      url: siteConfig.url,
+    },
+  };
 
   return (
     <Container className="py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
+      />
       <div className="space-y-12">
         {/* Back Button */}
         <div>

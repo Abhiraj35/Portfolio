@@ -177,9 +177,12 @@ export const ProjectComponents = {
     <Image
       src={src}
       alt={alt}
-      width={800}
-      height={400}
-      className="rounded-lg"
+      width={Number(props.width) || 1600}
+      height={Number(props.height) || 900}
+      sizes="(min-width: 896px) 896px, 100vw"
+      loading="lazy"
+      decoding="async"
+      className="h-auto w-full rounded-lg"
       {...props}
     />
   ),
