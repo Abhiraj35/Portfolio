@@ -1,4 +1,4 @@
 export const resumeConfig = {
-  url: 'https://drive.google.com/file/d/1Z_bV9J6lkxGAyhtZwOOhouBi-DfG0WXE/preview',
+  // Self-hosted so the page never pulls in a third-party PDF viewer.
+  url: '/documents/resume.pdf',
 };
-

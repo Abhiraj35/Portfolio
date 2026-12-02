@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+
 import { about } from './About';
 import { heroConfig } from './Hero';
 
@@ -9,12 +11,31 @@ export interface PageMeta {
   twitterCard?: 'summary' | 'summary_large_image';
 }
 
+// Resolve the canonical origin once, so metadata, sitemap, robots, and JSON-LD agree.
+function resolveSiteUrl() {
+  if (process.env.NEXT_PUBLIC_URL) {
+    return process.env.NEXT_PUBLIC_URL.replace(/\/$/, '');
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  // Production domain, so canonical/OG/sitemap stay correct when no env var is set.
+  if (process.env.NODE_ENV === 'production') {
+    return 'https://abhiraj01.me';
+  }
+  return 'http://localhost:3000';
+}
+
 // Base site configuration
 export const siteConfig = {
   name: heroConfig.name,
   title: 'Abhiraj Kumar — Portfolio',
-  description: 'Portfolio of Abhiraj Kumar',
-  url: process.env.NEXT_PUBLIC_URL || 'http://localhost:3000',
+  description:
+    'Portfolio of Abhiraj Kumar, a full-stack web developer building fast, accessible products with Next.js, TypeScript, and modern web tooling.',
+  url: resolveSiteUrl(),
   ogImage: '/meta/opengraph-image.jpg',
   author: {
     name: about.name,
@@ -135,7 +156,7 @@ export function getPageMetadata(pathname: string): PageMeta {
 }
 
 // Helper function to generate complete metadata object for Next.js
-export function generateMetadata(pathname: string) {
+export function generateMetadata(pathname: string): Metadata {
   const pageMeta = getPageMetadata(pathname);
 
   return {
@@ -174,7 +195,7 @@ export function generateMetadata(pathname: string) {
         index: true,
         follow: true,
         'max-video-preview': -1,
-        'max-image-preview': 'large',
+        'max-image-preview': 'large' as const,
         'max-snippet': -1,
       },
     },

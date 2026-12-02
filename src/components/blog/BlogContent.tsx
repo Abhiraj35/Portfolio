@@ -32,8 +32,10 @@ export function BlogContent({ frontmatter, content }: BlogContentProps) {
             src={image}
             alt={title}
             fill
-            className="object-center"
+            sizes="(min-width: 896px) 896px, 100vw"
+            className="object-cover object-center"
             priority
+            fetchPriority="high"
           />
         </div>
 

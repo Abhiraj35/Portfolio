@@ -36,8 +36,31 @@ export default function ResumePage() {
         <div className="mx-auto max-w-2xl">
           <iframe
             src={resumeConfig.url}
-            className="w-full min-h-screen"
+            title={"Resume (PDF preview)"}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="h-[85vh] w-full rounded-lg border border-border"
           ></iframe>
+          <p className="mt-3 text-center text-sm text-muted-foreground">
+            Can&apos;t see the preview?{' '}
+            <a
+              href={resumeConfig.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              Open the resume in a new tab
+            </a>{' '}
+            or{' '}
+            <a
+              href={resumeConfig.url}
+              download="Abhiraj-Kumar-Resume.pdf"
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              download it
+            </a>
+            .
+          </p>
         </div>
       </div>
     </Container>

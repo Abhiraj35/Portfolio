@@ -48,8 +48,10 @@ export function ProjectContent({ frontmatter, content }: ProjectContentProps) {
             src={image}
             alt={title}
             fill
+            sizes="(min-width: 896px) 896px, 100vw"
             className="object-cover"
             priority
+            fetchPriority="high"
           />
         </div>
 

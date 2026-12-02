@@ -15,9 +15,11 @@ import Calender from '../svgs/Calender';
 
 interface BlogCardProps {
   post: BlogPostPreview;
+  /** Set for cards in the initial viewport so the LCP image is not lazy-loaded. */
+  priority?: boolean;
 }
 
-export function BlogCard({ post }: BlogCardProps) {
+export function BlogCard({ post, priority = false }: BlogCardProps) {
   const { slug, frontmatter } = post;
   const { title, description, image, tags, date } = frontmatter;
 
@@ -31,8 +33,16 @@ export function BlogCard({ post }: BlogCardProps) {
     <Card className="group h-full w-full overflow-hidden transition-all p-0 border-gray-100 dark:border-gray-800 shadow-none">
       <CardHeader className="p-0">
         <div className="relative aspect-video overflow-hidden">
-          <Link href={`/blog/${slug}`}>
-            <Image src={image} alt={title} fill className="object-center" />
+          <Link href={`/blog/${slug}`} tabIndex={-1} aria-hidden="true">
+            <Image
+              src={image}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 22rem, calc(100vw - 3rem)"
+              className="object-cover object-center"
+              priority={priority}
+              fetchPriority={priority ? 'high' : 'auto'}
+            />
           </Link>
         </div>
       </CardHeader>
@@ -69,9 +79,12 @@ export function BlogCard({ post }: BlogCardProps) {
             </time>
             <Link
               href={`/blog/${slug}`}
-              className="flex items-center justify-end gap-2 hover:underline underline-offset-4 text-secondary"
+              aria-label={`Read more: ${title}`}
+              className="flex items-center justify-end gap-2 text-secondary hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
-              Read More <ArrowRight className="size-4" />
+              Read More
+              <span className="sr-only">: {title}</span>
+              <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
         </div>
