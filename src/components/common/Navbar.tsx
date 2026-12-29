@@ -1,49 +1,44 @@
-"use client";
-import { navbarConfig } from "@/config/Navbar";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React from "react";
+'use client';
 
-import Container from "./Container";
-import { ThemeToggleButton } from "./ThemeSwitch";
-import { cn } from "@/lib/utils";
+import { navbarConfig } from '@/config/Navbar';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+
+import { ThemeToggleButton } from './ThemeSwitch';
+import styles from './Navbar.module.css';
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
 
   return (
-    <Container className="sticky top-0 z-20 rounded-md py-4 backdrop-blur-sm supports-[backdrop-filter]:bg-background/60">
-      <div className="flex items-center justify-between sm:px-2">
-        <nav aria-label="Primary">
-          <div className="flex items-center justify-center gap-1 sm:gap-2">
-            {navbarConfig.navItems.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+    <header className={styles.header}>
+      <div className={styles.bar}>
+        <nav aria-label="Primary" className={styles.links}>
+          {navbarConfig.navItems.map(({ href, label }) => {
+            const active = pathname === href || pathname.startsWith(`${href}/`);
 
-              return (
-                <Link
-                  className={cn(
-                    "inline-flex min-h-11 items-center rounded-md px-2.5 text-sm transition-colors duration-200 hover:underline hover:decoration-2 hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-                    isActive
-                      ? "font-medium text-foreground"
-                      : "text-secondary hover:text-foreground",
-                  )}
-                  key={item.label}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+            const prefetch = () => {
+              if (href !== pathname) router.prefetch(href);
+            };
+
+            return (
+              <Link
+                key={href}
+                href={href}
+                prefetch={false}
+                onMouseEnter={prefetch}
+                onFocus={prefetch}
+                onTouchStart={prefetch}
+                aria-current={active ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </nav>
-        <div className="flex items-center gap-4">
-          <ThemeToggleButton variant="circle" start="top-right" blur />
-        </div>
+        <ThemeToggleButton />
       </div>
-    </Container>
+    </header>
   );
 }

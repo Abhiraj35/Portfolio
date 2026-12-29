@@ -16,18 +16,20 @@ export default function Skills() {
     <Container className="mt-20">
       <SectionHeading subHeading={subHeading} heading={heading} />
 
-      <div className="mt-8 space-y-6 rounded-lg border border-dashed border-black/20 p-6 dark:border-white/10">
+      <div className="mt-6 sm:mt-8 space-y-6 sm:space-y-8 rounded-lg border border-dashed border-black/20 px-4 py-6 sm:p-8 dark:border-white/10">
         {categories.map((category, index) => (
-          <div key={category.id} className="space-y-6">
+          <div key={category.id} className="space-y-6 sm:space-y-8">
             <SkillCategorySection category={category} compact />
             {index < categories.length - 1 && <Separator />}
           </div>
         ))}
       </div>
 
-      <div className="mt-8 flex justify-center">
+      <div className="mt-6 sm:mt-8 flex justify-center">
         <Button variant="outline" asChild>
-          <Link href="/skills" className="cursor-pointer">View all skills</Link>
+          <Link href="/skills" className="cursor-pointer">
+            View all skills
+          </Link>
         </Button>
       </div>
     </Container>

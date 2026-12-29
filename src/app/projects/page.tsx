@@ -1,6 +1,5 @@
 import Container from '@/components/common/Container';
 import { ProjectList } from '@/components/projects/ProjectList';
-import { Separator } from '@/components/ui/separator';
 import { projects } from '@/config/Projects';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import { Metadata } from 'next';
@@ -15,43 +14,35 @@ export const metadata: Metadata = {
       follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet': -1
-    }
-  }
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function ProjectsPage() {
   return (
-    <Container className="py-16">
-      <div className="space-y-8">
-        {/* Header */}
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
+    <Container className="py-12 sm:py-16">
+      <div className="mx-4">
+        <header>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
             Projects
           </h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+          <p className="text-secondary mt-3 text-base leading-relaxed text-pretty sm:text-lg">
             My projects and work across different technologies and domains.
           </p>
+        </header>
+
+        <div className="mt-10 flex items-baseline justify-between gap-4 pb-4 sm:mt-12">
+          <h2 className="text-2xl font-bold">All Projects</h2>
+          {projects.length > 0 && (
+            <span className="text-secondary font-mono text-xs tabular-nums">
+              ({projects.length}{' '}
+              {projects.length === 1 ? 'project' : 'projects'})
+            </span>
+          )}
         </div>
 
-        <Separator />
-
-        {/* Projects */}
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold">
-              All Projects
-              {projects.length > 0 && (
-                <span className="ml-2 text-sm font-normal text-muted-foreground">
-                  ({projects.length}{' '}
-                  {projects.length === 1 ? 'project' : 'projects'})
-                </span>
-              )}
-            </h2>
-          </div>
-
-          <ProjectList projects={projects} prioritizeFirstRow />
-        </div>
+        <ProjectList projects={projects} layout="rows" prioritizeFirstRow />
       </div>
     </Container>
   );

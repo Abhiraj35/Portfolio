@@ -1,0 +1,152 @@
+.page {
+  container-type: inline-size;
+  margin-inline: 1rem;
+}
+
+.post {
+  border-top: 1px solid var(--border);
+  padding-block: 2.25rem;
+  display: grid;
+  grid-template-columns: 37% minmax(0, 1fr);
+  grid-template-areas: 'cover copy' 'tags meta';
+  gap: 1.25rem 1.75rem;
+  align-items: start;
+}
+
+.cover {
+  grid-area: cover;
+  position: relative;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: #070e24;
+  border: 1px solid var(--border);
+}
+
+.cover img {
+  object-fit: contain;
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.copy h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  text-wrap: pretty;
+}
+
+.page a:focus-visible,
+.tags summary:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.copy a:hover,
+.meta a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.tags span,
+.tags summary {
+  display: inline-block;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.2rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.tags summary {
+  cursor: pointer;
+  background: transparent;
+  border-style: dashed;
+}
+
+.tags summary:hover {
+  background: var(--muted);
+}
+
+.tags details[open] summary {
+  margin-right: 0.375rem;
+  font-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tags details[open] summary::after {
+  content: '−';
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.meta {
+  grid-area: meta;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+
+.meta time,
+.meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+}
+
+.meta a {
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meta svg {
+    transition: transform 180ms ease;
+  }
+  .post:has(a:hover, a:focus-visible) .meta a svg {
+    transform: translateX(3px);
+  }
+}
+
+@container (width < 40rem) {
+  .post {
+    grid-template-columns: 1fr;
+    grid-template-areas: 'cover' 'copy' 'tags' 'meta';
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+
+  .cover {
+    aspect-ratio: 16/9;
+  }
+  .copy h3 {
+    font-size: 1.1875rem;
+  }
+  .meta {
+    gap: 0 0.25rem;
+  }
+}

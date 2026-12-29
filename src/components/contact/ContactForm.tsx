@@ -2,13 +2,6 @@
 
 import { Button } from '@/components/ui/button';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
   Form,
   FormControl,
   FormField,
@@ -22,7 +15,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
+import { contactConfig } from '@/config/Contact';
 import * as z from 'zod';
 
 import SendIcon from '../svgs/SendIcon';
@@ -73,6 +66,10 @@ function getRateLimitMessage(retryAfter?: number) {
 }
 
 export default function ContactForm() {
+  const [feedback, setFeedback] = useState<{
+    message: string;
+    error: boolean;
+  } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<ContactFormValues>({
@@ -86,6 +83,7 @@ export default function ContactForm() {
   });
 
   const onSubmit = async (data: ContactFormValues) => {
+    setFeedback(null);
     setIsSubmitting(true);
 
     try {
@@ -102,117 +100,137 @@ export default function ContactForm() {
         .catch(() => ({}))) as ContactApiResponse;
 
       if (response.ok) {
-        toast.success(result.message || 'Message sent successfully!');
+        setFeedback({
+          message: result.message || contactConfig.form.successMessage,
+          error: false,
+        });
         form.reset();
-      } else if (response.status === 429) {
-        toast.error(getRateLimitMessage(result.retryAfter));
       } else {
-        toast.error(
-          result.error || 'Failed to send message. Please try again.',
-        );
+        setFeedback({
+          error: true,
+          message:
+            response.status === 429
+              ? getRateLimitMessage(result.retryAfter)
+              : result.error || contactConfig.form.errorMessage,
+        });
       }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-      toast.error('Something went wrong. Please try again later.');
+    } catch {
+      setFeedback({ message: contactConfig.form.errorMessage, error: true });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <Card className="border-none shadow-none bg-transparent">
-      <CardHeader>
-        <CardTitle>Send me a message</CardTitle>
-        <CardDescription>
-          Fill out the form below and I will get back to you as soon as
-          possible.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <input
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              className="hidden"
-              {...form.register('company')}
-            />
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        noValidate
+        onChange={() => feedback && setFeedback(null)}
+        className="mt-8 space-y-6 border-t pt-8"
+      >
+        <input
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+          {...form.register('company')}
+        />
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name *</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your full name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <FormField
+            control={form.control}
+            name="name"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Name *</FormLabel>
+                <FormControl>
+                  <Input
+                    autoComplete="name"
+                    required
+                    className="h-11"
+                    placeholder="Your full name"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email *</FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="your.email@example.com"
-                        type="email"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email *</FormLabel>
+                <FormControl>
+                  <Input
+                    placeholder="your.email@example.com"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    className="h-11"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
-            <FormField
-              control={form.control}
-              name="message"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Message *</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Tell me about your project or just say hello..."
-                      className="min-h-[120px] resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+        <FormField
+          control={form.control}
+          name="message"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Message *</FormLabel>
+              <FormControl>
+                <Textarea
+                  placeholder="Tell me about your project or just say hello..."
+                  required
+                  className="min-h-40 resize-y"
+                  {...field}
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-            <Button
-              type="submit"
-              className="w-fit"
-              disabled={isSubmitting}
-              aria-busy={isSubmitting}
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Sending your message...
-                </>
-              ) : (
-                <>
-                  <SendIcon className="mr-2 h-4 w-4" />
-                  Send Message
-                </>
-              )}
-            </Button>
-          </form>
-        </Form>
-      </CardContent>
-    </Card>
+        <Button
+          type="submit"
+          className="h-11 w-full sm:w-fit"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Sending your message...
+            </>
+          ) : (
+            <>
+              <SendIcon className="h-4 w-4" />
+              Send Message
+            </>
+          )}
+        </Button>
+        {feedback && (
+          <p
+            role={feedback.error ? 'alert' : 'status'}
+            className={
+              feedback.error
+                ? 'text-sm text-destructive'
+                : 'text-sm font-medium'
+            }
+          >
+            {feedback.message}
+          </p>
+        )}
+      </form>
+    </Form>
   );
 }

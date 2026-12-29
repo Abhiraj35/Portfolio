@@ -279,3 +279,28 @@
 .prose h4 {
   font-size: calc(var(--blog-font-size) * 1.25);
 }
+
+/* Theme switch from the top right. */
+::view-transition-group(root) {
+  animation-duration: 1s;
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: -1;
+}
+
+::view-transition-new(root) {
+  animation: theme-reveal 1s ease both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at 100% 0%);
+    filter: blur(8px);
+  }
+  to {
+    clip-path: circle(150% at 100% 0%);
+    filter: blur(0);
+  }
+}

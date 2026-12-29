@@ -1,9 +1,17 @@
 import Container from '@/components/common/Container';
-import { SkillCategorySection } from '@/components/skills/SkillCategorySection';
-import { Separator } from '@/components/ui/separator';
-import { skillsPageConfig } from '@/config/Skills';
+import { skillComponents, skillsPageConfig } from '@/config/Skills';
+import {
+  LayoutTemplate,
+  Server,
+  Database,
+  Terminal,
+  PenTool,
+  Layers,
+} from 'lucide-react';
 import { generateMetadata as getMetadata } from '@/config/Meta';
-import { Metadata } from 'next';
+import type { Metadata } from 'next';
+
+import styles from './page.module.css';
 
 export const metadata: Metadata = {
   ...getMetadata('/skills'),
@@ -20,6 +28,14 @@ export const metadata: Metadata = {
   },
 };
 
+const categoryIcons: Record<string, typeof Layers> = {
+  frontend: LayoutTemplate,
+  backend: Server,
+  database: Database,
+  tools: Terminal,
+  design: PenTool,
+};
+
 export default function SkillsPage() {
   const { title, description, categories } = skillsPageConfig;
   const skillCount = categories.reduce(
@@ -28,36 +44,61 @@ export default function SkillsPage() {
   );
 
   return (
-    <Container className="py-16">
-      <div className="space-y-8">
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">{title}</h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+    <Container className="py-12 sm:py-16">
+      <div className={styles.page}>
+        <header>
+          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
+            {title}
+          </h1>
+          <p className="text-secondary mt-3 text-base leading-relaxed text-pretty sm:text-lg">
             {description}
           </p>
+        </header>
+
+        <div className={styles.heading}>
+          <h2 className="text-2xl font-bold">Tech Stack</h2>
+          <span className="text-secondary font-mono text-xs tabular-nums">
+            ({skillCount} {skillCount === 1 ? 'skill' : 'skills'})
+          </span>
         </div>
 
-        <Separator />
-
-        <div className="space-y-6">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold">
-              Tech Stack
-              <span className="ml-2 text-sm font-normal text-muted-foreground">
-                ({skillCount} {skillCount === 1 ? 'skill' : 'skills'})
-              </span>
-            </h2>
-          </div>
-
-          <div className="space-y-8 rounded-lg border border-dashed border-black/20 p-6 dark:border-white/10">
-            {categories.map((category, index) => (
-              <div key={category.id} className="space-y-8">
-                <SkillCategorySection category={category} />
-                {index < categories.length - 1 && <Separator />}
+        {categories.map((category) => {
+          const Icon = categoryIcons[category.id] ?? Layers;
+          return (
+            <section
+              key={category.id}
+              aria-labelledby={category.id}
+              className={styles.category}
+            >
+              <div className={styles.summary}>
+                <span
+                  aria-hidden="true"
+                  className={styles.icon}
+                  data-category={category.id}
+                >
+                  <Icon size={20} strokeWidth={1.7} />
+                </span>
+                <h3 id={category.id}>{category.title}</h3>
+                <p className="text-secondary">{category.description}</p>
               </div>
-            ))}
-          </div>
-        </div>
+              <ul className={styles.skills}>
+                {category.skills.map(({ name, component, href }) => {
+                  const Logo = skillComponents[component];
+                  return (
+                    <li key={component}>
+                      <a href={href}>
+                        <span aria-hidden="true" data-logo={component}>
+                          <Logo />
+                        </span>
+                        {name}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </Container>
   );

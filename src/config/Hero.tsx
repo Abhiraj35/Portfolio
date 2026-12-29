@@ -7,7 +7,7 @@ export { skillComponents } from '@/config/Skills';
 export const heroConfig = {
   // Personal Information
   name: 'Abhiraj Kumar',
-  title: 'Full Stack Web Developer',
+  title: 'Full-Stack Software Engineer',
   avatar: '/assets/logo.webp',
   location: 'Kolkata, India',
   email: 'abhirajkumar01.dev@gmail.com',
@@ -43,8 +43,14 @@ export const heroConfig = {
 
   // Description Configuration
   description: {
-    template:
-      "Yup! I'm a Full Stack Developer. Big deal, right? But wait... there's more! I'm not just any developer, I love building solutions and solving problems. I enjoy crafting websites with {skills:0}, {skills:1}, {skills:2}, {skills:3} and {skills:4}.",
+    intro:
+      'I build web applications, developer tools, and real-time experiences. I enjoy working across the stack, from designing thoughtful interfaces to engineering the systems behind them.',
+    project: {
+      name: 'ShiftCN',
+      href: 'https://shiftui.vercel.app/',
+      description: 'a registry of accessible React components',
+    },
+    stack: 'My stack includes {skills:0}, {skills:1}, {skills:2}, {skills:3}, and {skills:4}.',
   },
 
   // Buttons Configuration
@@ -54,14 +60,7 @@ export const heroConfig = {
       text: 'Resume / CV',
       href: '/resume',
       icon: 'CV',
-    }
-    //,
-    // {
-    //   variant: 'default',
-    //   text: 'Get in touch',
-    //   href: '/contact',
-    //   icon: 'Chat',
-    // },
+    },
   ],
 };
 

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import React from 'react';
 
 interface SkillProps {
@@ -9,7 +8,7 @@ interface SkillProps {
 
 export default function Skill({ name, href, children }: SkillProps) {
   return (
-    <Link
+    <a
       href={href ?? ''}
       className="inline-flex items-center gap-1.5 text-sm bg-black/5 dark:bg-white/15 border border-dashed dark:border-white/30 border-black/20 py-1 px-2 rounded-md skill-inner-shadow text-black dark:text-white"
     >
@@ -17,6 +16,6 @@ export default function Skill({ name, href, children }: SkillProps) {
         {children}
       </span>
       <span className="text-sm font-bold leading-none">{name}</span>
-    </Link>
+    </a>
   );
 }

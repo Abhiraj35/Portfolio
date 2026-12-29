@@ -1,8 +1,5 @@
 import Skill from '@/components/common/Skill';
-import {
-  type SkillCategory,
-  skillComponents,
-} from '@/config/Skills';
+import { type SkillCategory, skillComponents } from '@/config/Skills';
 import React from 'react';
 
 interface SkillCategorySectionProps {
@@ -15,7 +12,7 @@ export function SkillCategorySection({
   compact = false,
 }: SkillCategorySectionProps) {
   return (
-    <section className={compact ? 'space-y-3' : 'space-y-4'}>
+    <section className="space-y-4">
       <div className={compact ? undefined : 'space-y-1'}>
         <h2
           className={
@@ -27,16 +24,22 @@ export function SkillCategorySection({
           {category.title}
         </h2>
         {!compact && (
-          <p className="text-sm text-muted-foreground">{category.description}</p>
+          <p className="text-sm text-muted-foreground">
+            {category.description}
+          </p>
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-3">
         {category.skills.map((skill, index) => {
           const SkillIcon = skillComponents[skill.component];
 
           return (
-            <Skill key={`${category.id}-${skill.component}-${index}`} name={skill.name} href={skill.href}>
+            <Skill
+              key={`${category.id}-${skill.component}-${index}`}
+              name={skill.name}
+              href={skill.href}
+            >
               <SkillIcon />
             </Skill>
           );
