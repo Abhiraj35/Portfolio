@@ -49,12 +49,7 @@ const nextConfig: NextConfig = {
     ],
   },
   experimental: {
-    optimizePackageImports: [
-      'lucide-react',
-      'date-fns',
-      'react-activity-calendar',
-      '@radix-ui/react-icons',
-    ],
+    optimizePackageImports: ['lucide-react'],
   },
   async headers() {
     return [

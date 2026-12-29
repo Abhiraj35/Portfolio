@@ -39,22 +39,3 @@ export const parseTemplate = (
     })
     .flat();
 };
-
-export const parseBoldText = (text: string) => {
-  const parts = text.split(/(<b>.*?<\/b>)/);
-  return parts.map((part, index) => {
-    if (part.startsWith('<b>') && part.endsWith('</b>')) {
-      return {
-        text: part.slice(3, -4),
-        bold: true,
-        key: index,
-      };
-    }
-    return {
-      text: part,
-      bold: false,
-      key: index,
-    };
-  });
-};
-

@@ -1,6 +1,6 @@
 import Container from '@/components/common/Container';
 import ContactForm from '@/components/contact/ContactForm';
-import { Separator } from '@/components/ui/separator';
+import ContactEmail from '@/components/contact/ContactEmail';
 import { contactConfig } from '@/config/Contact';
 import { generateMetadata as getMetadata } from '@/config/Meta';
 import { Metadata } from 'next';
@@ -16,30 +16,23 @@ export const metadata: Metadata = {
       follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet': -1
-    }
-  }
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function ContactPage() {
   return (
     <Container className="py-16">
-      <div className="space-y-8">
-        {/* Header */}
-        <div className="space-y-4 text-center">
-          <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">
-            {contactConfig.title}
-          </h1>
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-            {contactConfig.description}
-          </p>
+      <div className="mx-4">
+        <p className="text-secondary text-sm">{contactConfig.title}</p>
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          Get in touch
+        </h1>
+        <div className="mt-5">
+          <ContactEmail />
         </div>
-        <Separator />
-
-        {/* Contact Form */}
-        <div className="mx-auto max-w-2xl">
-          <ContactForm />
-        </div>
+        <ContactForm />
       </div>
     </Container>
   );

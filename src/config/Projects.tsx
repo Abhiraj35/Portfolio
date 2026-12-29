@@ -14,9 +14,27 @@ import SocketIo from '@/components/technologies/SocketIo';
 
 export const projects: Project[] = [
   {
+    title: 'bextool',
+    description:
+      'Open-source CLI with 10+ templates and 500+ npm downloads on day one.',
+    image: '/project/bextool.webp',
+    link: 'https://bextool.tech',
+    github: 'https://github.com/bextool-cli/bextool',
+    technologies: [
+      { name: 'Node.js', icon: <NodeJs key="nodejs" /> },
+      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+      { name: 'React.js', icon: <ReactIcon key="react" /> },
+      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+    ],
+    live: 'https://bextool.tech',
+    details: false,
+    projectDetailsPageSlug: '/projects/bextool',
+    isWorking: true,
+  },
+  {
     title: 'TypeWing',
     description:
-      'A minimalist, high-performance typing test and real-time multiplayer racing platform. Race up to 8 players in live Socket.IO rooms with stroke-by-stroke WPM analytics, dynamic virtual keyboards, and mechanical switch soundscapes.',
+      'Typing races for up to 8 players, with live speed updates as they type.',
     image: '/project/typewing.webp',
     link: 'https://type-wing.vercel.app',
     github: 'https://github.com/Abhiraj35/TypeWing',
@@ -33,46 +51,9 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
-  title: 'bextool',
-  description:
-    'An open-source CLI that scaffolds production-ready starter apps for frontend, backend, full-stack, mobile, browser extensions, and more.',
-  image: '/project/bextool.webp', 
-  link: 'https://bextool.tech',
-  github: 'https://github.com/bextool-cli/bextool',
-  technologies: [
-    { name: 'Node.js', icon: <NodeJs key="nodejs" /> },
-    { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-    { name: 'React.js', icon: <ReactIcon key="react" /> },
-    { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
-  ],
-  live: 'https://bextool.tech',
-  details: false,
-  projectDetailsPageSlug: '/projects/bextool',
-  isWorking: true,
-},
-
-  {
-    title: 'Flux-Private Chat App',
-    description:
-      'A secure, real-time messaging platform featuring ephemeral chatrooms that automatically self-destruct after 10 minutes.',
-    image: '/project/flux.webp',
-    link: 'https://flux-chat-app.vercel.app',
-    github: 'https://github.com/Abhiraj35/Real-time-chat-app',
-    technologies: [
-      { name: 'Bun.js', icon: <Bun key="bun" /> },
-      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
-      { name: 'Redis', icon: <Redis key="redis" /> },
-    ],
-    live: 'https://flux-chat-app.vercel.app',
-    details: false,
-    projectDetailsPageSlug: '/projects/flux',
-    isWorking: true,
-  },
-  {
     title: 'InkHive',
     description:
-      'A multi-agent AI content platform that turns a single topic or article into blog posts, social content, email newsletters, and SEO metadata. Specialized agents research, write, optimize, and prepare assets for publishing.',
+      'AI agents turn one topic into a blog post, newsletter, and social posts.',
     image: '/project/inkhive.webp',
     link: 'https://ink-hive-pearl.vercel.app',
     github: 'https://github.com/Abhiraj35/InkHive',
@@ -88,10 +69,29 @@ export const projects: Project[] = [
     details: false,
     projectDetailsPageSlug: '/projects/inkhive',
     isWorking: true,
-  },{
+  },
+  {
+    title: 'Flux-Private Chat App',
+    description:
+      'Real-time chat with private rooms that expire after 10 minutes.',
+    image: '/project/flux.webp',
+    link: 'https://flux-chat-app.vercel.app',
+    github: 'https://github.com/Abhiraj35/Real-time-chat-app',
+    technologies: [
+      { name: 'Bun.js', icon: <Bun key="bun" /> },
+      { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
+      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
+      { name: 'Redis', icon: <Redis key="redis" /> },
+    ],
+    live: 'https://flux-chat-app.vercel.app',
+    details: false,
+    projectDetailsPageSlug: '/projects/flux',
+    isWorking: true,
+  },
+  {
     title: 'GitTutorial',
     description:
-      'A Git tutorial built with React.js, JavaScript, and Tailwind CSS Gemini SDK.',
+      'Gemini turns a public GitHub repository into a chapter-by-chapter tutorial.',
     image: '/project/git-tutorial.webp',
     link: 'https://git-tutorials.netlify.app',
     github: 'https://github.com/Abhiraj35/GitTutorial',

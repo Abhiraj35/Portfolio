@@ -6,6 +6,7 @@ import { ProjectCard } from './ProjectCard';
 interface ProjectListProps {
   projects: Project[];
   className?: string;
+  layout?: 'grid' | 'rows';
   /** Prioritize the first row of images when the list is above the fold. */
   prioritizeFirstRow?: boolean;
 }
@@ -13,6 +14,7 @@ interface ProjectListProps {
 export function ProjectList({
   projects,
   className,
+  layout = 'grid',
   prioritizeFirstRow = false,
 }: ProjectListProps) {
   if (projects.length === 0) {
@@ -25,12 +27,13 @@ export function ProjectList({
 
   return (
     <div
-      className={`grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 ${className ?? ''}`}
+      className={`${layout === 'rows' ? '@container' : 'grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2'} ${className ?? ''}`}
     >
       {projects.map((project: Project, index: number) => (
         <ProjectCard
           key={project.title}
           project={project}
+          row={layout === 'rows'}
           priority={prioritizeFirstRow && index === 0}
         />
       ))}

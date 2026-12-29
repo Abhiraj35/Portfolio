@@ -1,17 +1,39 @@
-import React from 'react';
+import { footerConfig } from '@/config/Footer';
+import { socialLinks } from '@/config/Hero';
+import { ArrowUp } from 'lucide-react';
 
 import Container from './Container';
-import { footerConfig } from '@/config/Footer';
+import styles from './Footer.module.css';
 
 export default function Footer() {
   return (
-    <Container className="py-16">
-      <div className="flex flex-col items-center justify-center">
-        <p className="text-sm text-secondary text-center">
-          <b>{footerConfig.developer}</b> <br /> &copy;{' '}
-          {new Date().getFullYear()}. {footerConfig.copyright}
-        </p>
-      </div>
-    </Container>
+    <footer>
+      <Container>
+        <div className={styles.footer}>
+          <div>
+            <p className="text-sm font-semibold">{footerConfig.developer}</p>
+            <p className="text-secondary mt-1.5 text-xs">
+              &copy; {new Date().getFullYear()}. {footerConfig.copyright}
+            </p>
+          </div>
+          <div className={styles.actions}>
+            {socialLinks.map(({ name, href, icon }) => (
+              <a
+                key={name}
+                href={href}
+                aria-label={name}
+                title={name}
+                className={styles.social}
+              >
+                {icon}
+              </a>
+            ))}
+            <a href="#top" className={styles.top}>
+              Back to top <ArrowUp aria-hidden="true" size={14} />
+            </a>
+          </div>
+        </div>
+      </Container>
+    </footer>
   );
 }
