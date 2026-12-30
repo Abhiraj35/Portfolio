@@ -32,7 +32,7 @@ The site combines polished design with production-grade implementation details a
 
 ## Tech Stack
 
-- Framework: Next.js 15 (App Router)
+- Framework: Next.js 16 (App Router)
 - Language: TypeScript
 - UI: React 19, Tailwind CSS, Radix UI
 - Content: MDX (`next-mdx-remote`)
