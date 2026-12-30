@@ -72,7 +72,7 @@ export default function Hero() {
                 clickKick
                 draggable
                 guides={false}
-                sweep
+                sweep={false}
               />
             </h1>
             <p className="text-lg font-medium tracking-tight text-secondary sm:text-2xl">
