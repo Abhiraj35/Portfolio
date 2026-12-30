@@ -1,4 +1,5 @@
 import Container from '@/components/common/Container';
+import Playground from '@/components/projects/Playground';
 import { ProjectList } from '@/components/projects/ProjectList';
 import { projects } from '@/config/Projects';
 import { generateMetadata as getMetadata } from '@/config/Meta';
@@ -33,9 +34,9 @@ export default function ProjectsPage() {
         </header>
 
         <div className="mt-10 flex items-baseline justify-between gap-4 pb-4 sm:mt-12">
-          <h2 className="text-2xl font-bold">All Projects</h2>
+          <h2 className="text-2xl font-bold">Selected Projects</h2>
           {projects.length > 0 && (
-            <span className="text-secondary font-mono text-xs tabular-nums">
+            <span className="text-secondary shrink-0 font-mono text-xs tabular-nums">
               ({projects.length}{' '}
               {projects.length === 1 ? 'project' : 'projects'})
             </span>
@@ -43,6 +44,11 @@ export default function ProjectsPage() {
         </div>
 
         <ProjectList projects={projects} layout="rows" prioritizeFirstRow />
+        <div
+          aria-hidden="true"
+          className="border-t border-dotted border-border/70"
+        />
+        <Playground />
       </div>
     </Container>
   );

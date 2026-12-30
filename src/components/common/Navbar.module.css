@@ -29,6 +29,11 @@
   font-size: clamp(0.9375rem, 4.4vw, 1rem);
   font-weight: 700;
   color: #000;
+  opacity: 0.72;
+}
+
+.links a:is(:hover, :focus-visible, [aria-current]) {
+  opacity: 1;
 }
 
 :global(.dark) .links a {

@@ -7,7 +7,8 @@
   border-top: 1px solid var(--border);
 }
 
-.media {
+.media,
+.preview {
   position: relative;
   overflow: hidden;
   border-radius: 0.875rem;
@@ -18,6 +19,15 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.preview {
+  display: block;
+}
+
+.preview .image {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
 }
 
 .content {
@@ -116,7 +126,8 @@
   .image {
     transition: transform 300ms ease;
   }
-  .media:hover .image {
+  .media:hover .image,
+  .preview:hover .image {
     transform: scale(1.02);
   }
 }
