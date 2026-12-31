@@ -83,10 +83,10 @@ export default function Hero() {
           </div>
           <div className={styles.portrait}>
             <Mascot
-              directions="/assets/mascots/kamran-directions.webp"
-              reactions="/assets/mascots/kamran-reactions.webp"
+              directions="/assets/mascots/abhiraj-directions.webp"
+              reactions="/assets/mascots/abhiraj-reactions.webp"
               size={256}
-              label="Kamran mascot for Abhiraj Kumar"
+              label="Abhiraj Kumar mascot"
               style={{ width: '100%', height: '100%' }}
             />
           </div>

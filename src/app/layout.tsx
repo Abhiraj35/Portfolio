@@ -93,7 +93,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/mascots/kamran-directions.webp"
+          href="/assets/mascots/abhiraj-directions.webp"
         />
         <script
           type="application/ld+json"
