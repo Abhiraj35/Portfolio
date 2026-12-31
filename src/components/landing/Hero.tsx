@@ -2,6 +2,7 @@ import { heroConfig, skillComponents, socialLinks } from '@/config/Hero';
 import { parseTemplate } from '@/lib/hero';
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import styles from './Hero.module.css';
+import CloudBanner from './CloudBanner';
 import Link from 'next/link';
 import React from 'react';
 
@@ -52,6 +53,7 @@ export default function Hero() {
 
   return (
     <Container>
+      <CloudBanner />
       <section aria-labelledby="hero-name" className={styles.hero}>
         <div className={styles.header}>
           <div className={styles.identity}>

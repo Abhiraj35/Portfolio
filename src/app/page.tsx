@@ -15,7 +15,7 @@ import { contactConfig } from '@/config/Contact';
 
 export default function page() {
   return (
-    <Container className="min-h-screen py-16 max-sm:px-2">
+    <Container className="min-h-screen pb-16 max-sm:px-2">
       <Hero />
       <Work />
       <Blog />
