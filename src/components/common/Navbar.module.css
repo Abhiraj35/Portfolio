@@ -27,9 +27,9 @@
   align-items: center;
   min-height: 2.75rem;
   font-size: clamp(0.9375rem, 4.4vw, 1rem);
-  font-weight: 700;
+  font-weight: 500;
   color: #000;
-  opacity: 0.72;
+  opacity: 0.6;
 }
 
 .links a:is(:hover, :focus-visible, [aria-current]) {
@@ -38,7 +38,7 @@
 
 :global(.dark) .links a {
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--foreground);
 }
 
