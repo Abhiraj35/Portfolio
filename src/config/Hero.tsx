@@ -8,7 +8,6 @@ export const heroConfig = {
   // Personal Information
   name: 'Abhiraj Kumar',
   title: 'Full-Stack Software Engineer',
-  avatar: '/assets/logo.webp',
   location: 'Kolkata, India',
   email: 'abhirajkumar01.dev@gmail.com',
 

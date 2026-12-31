@@ -90,6 +90,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/assets/mascots/kamran-directions.webp"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

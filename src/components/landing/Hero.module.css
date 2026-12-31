@@ -43,10 +43,13 @@
 .portrait {
   grid-area: portrait;
   width: 88%;
+  aspect-ratio: 1;
   justify-self: center;
+  display: flex;
+  justify-content: center;
 }
 
-.portrait img {
+.mascot {
   border-radius: 12%;
   border: clamp(3px, 0.85cqi, 6px) solid white;
   box-shadow:
@@ -168,7 +171,8 @@
 
 @keyframes rise {
   from {
-    opacity: 0;
+    /* Keep the introduction visible during the stagger and first paint. */
+    opacity: 0.5;
     transform: translateY(8px);
   }
 }

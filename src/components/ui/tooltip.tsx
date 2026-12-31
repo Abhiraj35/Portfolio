@@ -33,6 +33,22 @@ function TooltipTrigger({
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />;
 }
 
+// Create the anchor alongside Radix so asChild always receives a concrete
+// element, even when the icon is streamed from a Server Component.
+export function TooltipLink({
+  tooltip,
+  ...props
+}: React.ComponentPropsWithoutRef<'a'> & { tooltip: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <a {...props} />
+      </TooltipTrigger>
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  );
+}
+
 function TooltipContent({
   className,
   sideOffset = 0,

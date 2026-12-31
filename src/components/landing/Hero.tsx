@@ -3,22 +3,22 @@ import { parseTemplate } from '@/lib/hero';
 import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
 import styles from './Hero.module.css';
 import Link from 'next/link';
-import Image from 'next/image';
 import React from 'react';
 
 import Container from '../common/Container';
+import { Mascot } from '../common/Mascot';
 import Skill from '../common/Skill';
 import CV from '../svgs/CV';
 import { Button } from '../ui/button';
 import TechText from '../ui/tech-text/TechText';
-import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { TooltipLink } from '../ui/tooltip';
 
 const buttonIcons = {
   CV: CV,
 };
 
 export default function Hero() {
-  const { name, title, avatar, skills, description, location, email, buttons } =
+  const { name, title, skills, description, location, email, buttons } =
     heroConfig;
 
   const renderDescription = (paragraph: string) => {
@@ -80,13 +80,13 @@ export default function Hero() {
             </p>
           </div>
           <div className={styles.portrait}>
-            <Image
-              src={avatar}
-              alt={`${name} — ${title}`}
-              width={256}
-              height={256}
-              priority
-              unoptimized
+            <Mascot
+              directions="/assets/mascots/kamran-directions.webp"
+              reactions="/assets/mascots/kamran-reactions.webp"
+              size={256}
+              label="Kamran mascot for Abhiraj Kumar"
+              className={styles.mascot}
+              style={{ width: '100%', height: '100%' }}
             />
           </div>
           <dl className={styles.details}>
@@ -153,22 +153,17 @@ export default function Hero() {
           })}
           <div className="flex items-center border-l pl-2 sm:gap-1 sm:pl-4">
             {socialLinks.map((link) => (
-              <Tooltip key={link.name} delayDuration={0}>
-                <TooltipTrigger asChild>
-                  <a
-                    href={link.href}
-                    aria-label={link.name}
-                    className="inline-flex size-10 items-center justify-center rounded-xl text-secondary hover:bg-muted hover:text-foreground motion-safe:transition motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <span aria-hidden="true" className="block size-5">
-                      {link.icon}
-                    </span>
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{link.name}</p>
-                </TooltipContent>
-              </Tooltip>
+              <TooltipLink
+                key={link.name}
+                tooltip={link.name}
+                href={link.href}
+                aria-label={link.name}
+                className="inline-flex size-10 items-center justify-center rounded-xl text-secondary hover:bg-muted hover:text-foreground motion-safe:transition motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span aria-hidden="true" className="block size-5">
+                  {link.icon}
+                </span>
+              </TooltipLink>
             ))}
           </div>
         </div>
