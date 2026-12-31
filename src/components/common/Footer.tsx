@@ -1,3 +1,4 @@
+import Companion from '../pet/Companion';
 import { footerConfig } from '@/config/Footer';
 import { socialLinks } from '@/config/Hero';
 import { ArrowUp } from 'lucide-react';
@@ -28,6 +29,7 @@ export default function Footer() {
                 {icon}
               </a>
             ))}
+            <Companion />
             <a href="#top" className={styles.top}>
               Back to top <ArrowUp aria-hidden="true" size={14} />
             </a>

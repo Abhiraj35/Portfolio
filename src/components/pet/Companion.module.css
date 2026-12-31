@@ -1,0 +1,396 @@
+.dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: env(safe-area-inset-bottom, 0px);
+  z-index: 19;
+  color: var(--foreground);
+  pointer-events: none;
+  --size: clamp(52px, 5vw, 68px);
+  --x: 92%;
+  --menu: min(302px, 94vw);
+  height: var(--size);
+}
+.pet {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.dock button,
+.restore {
+  cursor: pointer;
+}
+.restore {
+  width: 40px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.trigger {
+  position: absolute;
+  pointer-events: auto;
+  left: clamp(
+    8px,
+    calc(var(--x) - var(--size) / 2),
+    calc(100% - var(--size) - 8px)
+  );
+  width: var(--size);
+  height: var(--size);
+  bottom: 0;
+  border-radius: 50%;
+}
+.body {
+  display: block;
+}
+.hint {
+  font-size: 13px;
+  text-align: center;
+  margin: 10px 0;
+}
+.menu {
+  position: absolute;
+  pointer-events: auto;
+  left: clamp(
+    8px,
+    calc(var(--x) - var(--menu) / 2),
+    calc(100% - var(--menu) - 8px)
+  );
+  bottom: calc(100% + 8px);
+  width: var(--menu);
+  max-height: calc(100dvh - 110px);
+  overflow: auto;
+  padding: 12px 16px 6px;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  box-shadow: 0 8px 36px #0002;
+}
+.heading,
+.links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.heading {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.heading button {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-right: -8px;
+}
+.options {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 14px;
+}
+.options button {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 8px 7px;
+  border-radius: 14px;
+  background: var(--muted);
+  border: 1.5px solid transparent;
+}
+.options button[aria-pressed='true'] {
+  background: #fff1d9;
+  border-color: #ee9a36;
+  color: #562c13;
+}
+.start,
+.links button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.start {
+  width: 100%;
+  background: var(--foreground);
+  color: var(--background);
+  border-radius: 12px;
+  font-size: 14px;
+  gap: 9px;
+}
+.links {
+  color: var(--secondary-foreground);
+  padding-inline: 3px;
+}
+.links button:hover {
+  text-decoration: underline;
+}
+.heart {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  pointer-events: none;
+  width: 100%;
+  font-size: 18px;
+  color: #ef4760;
+}
+.ball {
+  position: absolute;
+  bottom: 1px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border: 2px solid #582f24;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    #ff6745 40%,
+    #ffe7b8 40% 57%,
+    #ff6745 57%
+  );
+  pointer-events: none;
+}
+.head,
+.tail,
+.foot {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .head {
+    transition:
+      transform 0.2s,
+      opacity 0.2s;
+  }
+  .options button:hover .head {
+    transform: rotate(-9deg);
+  }
+  .trigger[data-left='false'] {
+    --mirror: -1;
+  }
+  .trigger .head {
+    --turn: calc(var(--look-x, 0) * var(--mirror, 1));
+    transform: translate(
+        calc(2.5px * var(--turn)),
+        calc(4px * var(--look-y, 0))
+      )
+      rotate(calc(8deg * var(--turn)));
+    transition: transform 210ms ease-out;
+  }
+  .trigger .eyes {
+    transform: translate(
+      calc(4px * var(--turn)),
+      calc(3.3px * var(--look-y, 0))
+    );
+    transition: transform 95ms ease-out;
+  }
+  .trigger[data-motion='happy'] .eyes {
+    transform: none;
+  }
+  .trigger:hover .tail {
+    animation: wag 0.24s ease-in-out 4 alternate;
+  }
+  [data-action='happy'] .pet {
+    animation: cuddle 0.45s ease-out;
+  }
+  .ball {
+    animation: bounce 0.34s ease-in;
+  }
+  .heart {
+    animation: love 0.7s ease-out both;
+  }
+  [data-kind='rabbit']:is([data-motion='walk'], [data-motion='run']) .body .pet,
+  [data-kind='rabbit'] .body .foot,
+  [data-kind='rabbit'] .body .tail {
+    animation: none;
+  }
+  [data-kind='cat'][data-motion='walk'] .pet {
+    animation-duration: 0.75s;
+  }
+  [data-kind='dog'] .tail {
+    transform-origin: 15% 88%;
+  }
+  [data-kind='dog']:is([data-motion='run'], [data-motion='happy'], [data-near])
+    .tail {
+    animation: excited 0.105s ease-in-out infinite alternate;
+  }
+  [data-kind='dog'][data-motion='happy'] .pet {
+    animation: hop 0.26s ease-in-out 3;
+  }
+  [data-motion='sleep'] .body .head {
+    transform: translateY(13px) rotate(-7deg);
+    transition-duration: 0.65s;
+  }
+  [data-motion='sleep'] .pet {
+    transform-origin: 50% 95%;
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+  [data-motion='sleep'] .tail {
+    transform: rotate(18deg);
+    animation: none;
+  }
+  .zzz {
+    animation: dream 3.6s ease-in-out infinite;
+  }
+  [data-action='walk'] .pet {
+    animation: stroll 0.52s ease-in-out infinite;
+  }
+  [data-action='walk'] .foot {
+    animation: stride 0.26s ease-in-out infinite alternate;
+  }
+  [data-action='walk'] .tail {
+    animation: wag 0.48s ease-in-out infinite alternate;
+  }
+  [data-action='run'] .pet {
+    animation: hop 0.22s ease-in-out infinite;
+  }
+  [data-action='run'] .foot {
+    animation: stride 0.11s ease-in-out infinite alternate;
+  }
+  .body .foot:nth-of-type(odd) {
+    animation-direction: alternate-reverse;
+  }
+  [data-action='run'] .tail {
+    animation: wag 0.16s ease-in-out infinite alternate;
+  }
+}
+@keyframes hop {
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+@keyframes wag {
+  to {
+    transform: rotate(-22deg);
+  }
+}
+@keyframes stride {
+  to {
+    transform: translateX(6px) rotate(30deg);
+  }
+}
+@keyframes bounce {
+  from {
+    transform: translateY(-52px);
+  }
+  55%,
+  100% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-16px);
+  }
+}
+@keyframes love {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@media print {
+  .dock,
+  .restore {
+    display: none;
+  }
+}
+
+@keyframes cuddle {
+  20% {
+    transform: scale(1.1, 0.85) translateY(4px);
+  }
+  55% {
+    transform: translateY(-12px) rotate(-9deg);
+  }
+}
+
+@keyframes stroll {
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+
+.zzz {
+  position: absolute;
+  top: -6px;
+  left: 56%;
+  font-size: 11px;
+  font-weight: 750;
+  pointer-events: none;
+  transform: rotate(-20deg);
+  text-shadow: 0 0 4px var(--background);
+}
+.zzz span {
+  font-size: 14px;
+  vertical-align: 3px;
+}
+@keyframes dream {
+  0%,
+  100% {
+    opacity: 0.35;
+    translate: 0 2px;
+  }
+  50% {
+    opacity: 1;
+    translate: 2px -4px;
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1.06, 0.75);
+  }
+  50% {
+    transform: scale(1.04, 0.8);
+  }
+}
+@keyframes excited {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+/* On touch screens move the whole silhouette in a rocking stride. This
+   avoids repainting individual SVG paws at every step. Keep Biscuit's wag. */
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .trigger .body .foot,
+  .trigger[data-kind='cat'] .body .tail {
+    animation: none;
+  }
+  .trigger:not([data-kind='rabbit']):is(
+      [data-motion='walk'],
+      [data-motion='run']
+    )
+    .pet {
+    animation-name: trot;
+    transform-origin: 50% 90%;
+  }
+  .trigger[data-motion='run'] .body .pet {
+    --lift: -7px;
+    animation-duration: 0.34s;
+  }
+}
+@keyframes trot {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  25%,
+  75% {
+    transform: translateY(var(--lift, -3px));
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}

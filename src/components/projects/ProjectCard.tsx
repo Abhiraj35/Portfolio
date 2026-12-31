@@ -1,8 +1,4 @@
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+import { TooltipLink } from '@/components/ui/tooltip';
 import { type Project } from '@/types/project';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
@@ -117,40 +113,28 @@ export function ProjectCard({
             </ProjectLink>
 
             <div className="flex items-center gap-1 shrink-0 pt-0.5">
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href={project.live || project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
-                    aria-label={`Visit ${project.title}`}
-                  >
-                    <Website className="size-4" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>View Website</p>
-                </TooltipContent>
-              </Tooltip>
+              <TooltipLink
+                tooltip="View Website"
+                href={project.live || project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                aria-label={`Visit ${project.title}`}
+              >
+                <Website className="size-4" />
+              </TooltipLink>
 
               {project.github && (
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
-                      aria-label={`View GitHub source code for ${project.title}`}
-                    >
-                      <Github className="size-4" />
-                    </a>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>View Source</p>
-                  </TooltipContent>
-                </Tooltip>
+                <TooltipLink
+                  tooltip="View Source"
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-neutral-100 hover:text-foreground dark:hover:bg-neutral-800"
+                  aria-label={`View GitHub source code for ${project.title}`}
+                >
+                  <Github className="size-4" />
+                </TooltipLink>
               )}
             </div>
           </div>

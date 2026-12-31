@@ -1,3 +1,58 @@
+/* Cropped from desilia's CC0 photograph, https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_the_sky.jpg */
+.sky {
+  position: relative;
+  isolation: isolate;
+  height: clamp(6.5rem, 21vw, 9.5rem);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(black 35%, #000d 54%, transparent 100%);
+}
+
+.sky img {
+  object-fit: cover;
+  object-position: 50% 98%;
+  filter: saturate(0.34) brightness(0.76) contrast(3.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky img {
+    /* Start midway through a pass. Keep the print texture and fade stationary. */
+    animation: drift 36s ease-in-out -18s infinite alternate paused;
+  }
+
+  .sky[data-drifting] img {
+    animation-play-state: running;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(-3.5%, 1%) scale(1.08);
+  }
+  to {
+    transform: translate(3.5%, -1%) scale(1.08);
+  }
+}
+
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sky::before {
+  background: radial-gradient(circle, #10151c 22%, #fffae8 50%) 0 0 / 3px 3px;
+  mix-blend-mode: overlay;
+  opacity: 0.58;
+}
+
+.sky::after {
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(transparent 44%, black 94%);
+}
+
 .hero {
   container-type: inline-size;
   overflow-x: clip;
@@ -43,16 +98,10 @@
 .portrait {
   grid-area: portrait;
   width: 88%;
+  aspect-ratio: 1;
   justify-self: center;
-}
-
-.portrait img {
-  border-radius: 12%;
-  border: clamp(3px, 0.85cqi, 6px) solid white;
-  box-shadow:
-    0 0 0 1px #0001,
-    0 2px 4px #0002,
-    0 12px 24px -8px #0003;
+  display: flex;
+  justify-content: center;
 }
 
 .details {
@@ -168,7 +217,8 @@
 
 @keyframes rise {
   from {
-    opacity: 0;
+    /* Keep the introduction visible during the stagger and first paint. */
+    opacity: 0.5;
     transform: translateY(8px);
   }
 }

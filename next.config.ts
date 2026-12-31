@@ -15,6 +15,10 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Bypass dev chunks previously cached for a year by the old immutable header.
+  deploymentId: process.env.NODE_ENV === 'development' ? 'dev-v2' : undefined,
+  turbopack: { root: __dirname },
+  outputFileTracingRoot: __dirname,
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
@@ -56,16 +60,6 @@ const nextConfig: NextConfig = {
       {
         source: '/:path*',
         headers: securityHeaders,
-      },
-      {
-        // Long-lived caching for fingerprinted framework assets.
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
       },
       // Public media is content-addressed by us; keep it warm at the edge.
       ...['/project/:path*', '/blog/:path*', '/assets/:path*', '/meta/:path*'].map(

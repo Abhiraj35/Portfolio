@@ -123,6 +123,41 @@
   }
 }
 
+/* Soften the viewport edge behind the roaming pet and its controls. */
+@media screen and (not (prefers-reduced-transparency: reduce)) {
+  html {
+    --edge-fade: clamp(2.5rem, 7svh, 4rem);
+    --edge-blur: 5px;
+    scroll-padding-bottom: var(--edge-fade);
+  }
+
+  /* Limit the filtered area on high-density phones and tablets. */
+  @media (width < 40rem), (pointer: coarse) {
+    html {
+      --edge-fade: clamp(2.25rem, 5.25svh, 3rem);
+      --edge-blur: 3px;
+    }
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 18;
+    height: var(--edge-fade);
+    pointer-events: none;
+    background: linear-gradient(
+      transparent,
+      color-mix(in srgb, var(--background) 44%, transparent)
+    );
+    -webkit-backdrop-filter: blur(var(--edge-blur));
+    backdrop-filter: blur(var(--edge-blur));
+    --edge-mask: linear-gradient(transparent, #0003 40%, #000a 75%, black);
+    -webkit-mask-image: var(--edge-mask);
+    mask-image: var(--edge-mask);
+  }
+}
+
 .text-secondary {
   @apply text-[#6b6b70] dark:text-[#a3a3a8];
 }
