@@ -85,7 +85,6 @@ export default function Hero() {
               reactions="/assets/mascots/kamran-reactions.webp"
               size={256}
               label="Kamran mascot for Abhiraj Kumar"
-              className={styles.mascot}
               style={{ width: '100%', height: '100%' }}
             />
           </div>

@@ -49,15 +49,6 @@
   justify-content: center;
 }
 
-.mascot {
-  border-radius: 12%;
-  border: clamp(3px, 0.85cqi, 6px) solid white;
-  box-shadow:
-    0 0 0 1px #0001,
-    0 2px 4px #0002,
-    0 12px 24px -8px #0003;
-}
-
 .details {
   grid-area: details;
   display: flex;
