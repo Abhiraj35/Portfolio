@@ -92,17 +92,16 @@ export function useRoamingPet(
         return;
       }
       const x = pet.getBoundingClientRect().left + pet.offsetWidth / 2;
-      const distance =
-        Math.min(340, width * 0.48) * (0.55 + Math.random() * 0.45);
-      const direction =
-        x < distance + 40
-          ? 1
-          : x > width - distance - 40
-            ? -1
-            : Math.random() < 0.5
-              ? -1
-              : 1;
-      travel(x + direction * distance, false);
+      // Keep autonomous walks in the gutters. Deliberate fetches still use the full track.
+      const gutter = (width - 704) / 2;
+      const margin = pet.offsetWidth / 2 + 10;
+      if (gutter > margin * 2) {
+        const offset = margin + Math.random() * (gutter - 2 * margin);
+        travel(x < width / 2 ? offset : width - offset, false);
+      } else {
+        const edge = margin + Math.random() * 12;
+        travel(x < width / 2 ? edge : width - edge, false);
+      }
     }
     function travel(destination: number, fetch: boolean) {
       stop();
@@ -179,6 +178,7 @@ export function useRoamingPet(
       if (nextWidth === width) return;
       width = nextWidth;
       reset();
+      position(width - pet.offsetWidth / 2 - 10);
     }
     function reset() {
       stop();

@@ -16,10 +16,11 @@ export interface ProjectCaseStudyFrontmatter {
   title: string;
   description: string;
   image: string;
+  video?: string;
   technologies: string[];
   github: string;
   live: string;
-  timeline: string;
+  timeline?: string;
   role: string;
   team?: string;
   status: 'completed' | 'in-progress' | 'archived';

@@ -11,53 +11,18 @@ export const heroConfig = {
   location: 'Kolkata, India',
   email: 'abhirajkumar01.dev@gmail.com',
 
-  // Skills Configuration
-  skills: [
-    {
-      name: 'Next.js',
-      href: 'https://nextjs.org/',
-      component: 'NextJs',
-    },
-    {
-      name: 'TypeScript',
-      href: 'https://www.typescriptlang.org/',
-      component: 'TypeScript',
-    },
-    {
-      name: 'React',
-      href: 'https://react.dev/',
-      component: 'ReactIcon',
-    },
-    {
-      name: 'Node.js',
-      href: 'https://nodejs.org/',
-      component: 'NodeJs',
-    },
-    {
-      name: 'MongoDB',
-      href: 'https://www.mongodb.com/',
-      component: 'MongoDB',
-    },
-  ],
-
   // Description Configuration
   description: {
-    intro:
-      'I build web applications, developer tools, and real-time experiences. I enjoy working across the stack, from designing thoughtful interfaces to engineering the systems behind them.',
-    project: {
-      name: 'ShiftCN',
-      href: 'https://shiftui.vercel.app/',
-      description: 'a registry of accessible React components',
-    },
-    stack: 'My stack includes {skills:0}, {skills:1}, {skills:2}, {skills:3}, and {skills:4}.',
+    intro: 'I build developer tools and real-time web applications.',
+    availability: 'Open to full-time software engineering roles.',
   },
 
   // Buttons Configuration
   buttons: [
     {
       variant: 'outline',
-      text: 'Resume / CV',
-      href: '/resume',
+      text: 'Resume',
+      href: '/documents/resume.pdf',
       icon: 'CV',
     },
   ],
@@ -71,7 +36,7 @@ export const socialLinks = [
     icon: <LinkedIn />,
   },
   {
-    name: 'Github',
+    name: 'GitHub',
     href: 'https://github.com/abhiraj35',
     icon: <Github />,
   },

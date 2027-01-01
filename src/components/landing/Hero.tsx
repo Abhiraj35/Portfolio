@@ -1,6 +1,5 @@
-import { heroConfig, skillComponents, socialLinks } from '@/config/Hero';
-import { parseTemplate } from '@/lib/hero';
-import { ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { heroConfig, socialLinks } from '@/config/Hero';
+import { Mail, MapPin } from 'lucide-react';
 import styles from './Hero.module.css';
 import CloudBanner from './CloudBanner';
 import Link from 'next/link';
@@ -8,7 +7,6 @@ import React from 'react';
 
 import Container from '../common/Container';
 import { Mascot } from '../common/Mascot';
-import Skill from '../common/Skill';
 import CV from '../svgs/CV';
 import { Button } from '../ui/button';
 import TechText from '../ui/tech-text/TechText';
@@ -19,37 +17,7 @@ const buttonIcons = {
 };
 
 export default function Hero() {
-  const { name, title, skills, description, location, email, buttons } =
-    heroConfig;
-
-  const renderDescription = (paragraph: string) => {
-    const parts = parseTemplate(paragraph, skills);
-
-    return parts.map((part) => {
-      if (part.type === 'skill' && 'skill' in part && part.skill) {
-        const SkillComponent =
-          skillComponents[part.skill.component as keyof typeof skillComponents];
-        return (
-          <Skill key={part.key} name={part.skill.name} href={part.skill.href}>
-            <SkillComponent />
-          </Skill>
-        );
-      } else if (part.type === 'bold' && 'text' in part) {
-        return (
-          <b key={part.key} className="whitespace-pre-wrap text-primary">
-            {part.text}
-          </b>
-        );
-      } else if (part.type === 'text' && 'text' in part) {
-        return (
-          <span key={part.key} className="whitespace-pre-wrap">
-            {part.text}
-          </span>
-        );
-      }
-      return null;
-    });
-  };
+  const { name, title, description, location, email, buttons } = heroConfig;
 
   return (
     <Container>
@@ -70,7 +38,7 @@ export default function Hero() {
                 strokeWidth={1.5}
                 specks={15}
                 intro="type"
-                introDuration={1.8}
+                introDuration={1.35}
                 clickKick
                 draggable
                 guides={false}
@@ -92,14 +60,14 @@ export default function Hero() {
           </div>
           <dl className={styles.details}>
             <div>
-              <dt className="hero-meta-label">LOCATION</dt>
+              <dt className="sr-only">LOCATION</dt>
               <dd>
                 <MapPin aria-hidden="true" />
                 {location}
               </dd>
             </div>
             <div>
-              <dt className="hero-meta-label">EMAIL</dt>
+              <dt className="sr-only">EMAIL</dt>
               <dd>
                 <Mail aria-hidden="true" />
                 <a
@@ -113,23 +81,30 @@ export default function Hero() {
           </dl>
         </div>
 
-        <div className="mt-6 space-y-4 text-base leading-7 text-neutral-600 sm:mt-7 sm:text-[17px] sm:leading-[1.8] dark:text-neutral-300">
-          <p className="text-pretty">{description.intro}</p>
+        <div className="mt-6 space-y-3 text-base leading-7 text-neutral-600 sm:mt-7 sm:text-[17px] sm:leading-[1.8] dark:text-neutral-300">
           <p className="text-pretty">
-            I’m currently building{' '}
-            <a
-              href={description.project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-baseline gap-0.5 font-medium text-foreground underline decoration-muted-foreground/50 underline-offset-4 hover:decoration-current"
+            {description.intro} My projects include{' '}
+            <Link
+              className="font-medium text-foreground underline underline-offset-4"
+              href="/projects/bextool"
             >
-              {description.project.name}
-              <ArrowUpRight className="self-center" size={15} aria-hidden="true" />
-            </a>
-            , {description.project.description}.
+              bextool
+            </Link>
+            , an open-source CLI with 500+ npm downloads on day one, and{' '}
+            <Link
+              className="font-medium text-foreground underline underline-offset-4"
+              href="/projects/typewing"
+            >
+              TypeWing
+            </Link>
+            , a multiplayer typing platform built with Socket.IO.
           </p>
-          <p className="text-pretty [&_a]:align-middle">
-            {renderDescription(description.stack)}
+          <p className="flex items-baseline gap-2.5 font-medium text-foreground text-pretty">
+            <span
+              aria-hidden="true"
+              className="size-2 shrink-0 self-start mt-[0.65em] rounded-full bg-emerald-600 dark:bg-emerald-400"
+            />
+            {description.availability}
           </p>
         </div>
 

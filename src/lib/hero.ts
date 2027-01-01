@@ -1,8 +1,8 @@
-import { heroConfig } from '@/config/Hero';
+import type { SkillItem } from '@/config/Skills';
 
 export const parseTemplate = (
   template: string,
-  skills: typeof heroConfig.skills,
+  skills: SkillItem[],
 ) => {
   const parts = template.split(/(\{skills:\d+\})/);
 

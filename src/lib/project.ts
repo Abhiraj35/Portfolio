@@ -133,8 +133,13 @@ export function getProjectNavigation(currentSlug: string): {
   previous: { title: string; slug: string } | null;
   next: { title: string; slug: string } | null;
 } {
-  // Find current project in config
-  const currentProjectIndex = projects.findIndex(
+  const published = new Set(
+    getPublishedProjectCaseStudies().map(({ slug }) => `/projects/${slug}`),
+  );
+  const visible = projects.filter(
+    (project) => published.has(project.projectDetailsPageSlug),
+  );
+  const currentProjectIndex = visible.findIndex(
     (project) => project.projectDetailsPageSlug === `/projects/${currentSlug}`,
   );
 
@@ -143,10 +148,10 @@ export function getProjectNavigation(currentSlug: string): {
   }
 
   const previousProject =
-    currentProjectIndex > 0 ? projects[currentProjectIndex - 1] : null;
+    currentProjectIndex > 0 ? visible[currentProjectIndex - 1] : null;
   const nextProject =
-    currentProjectIndex < projects.length - 1
-      ? projects[currentProjectIndex + 1]
+    currentProjectIndex < visible.length - 1
+      ? visible[currentProjectIndex + 1]
       : null;
 
   return {
@@ -204,4 +209,3 @@ export function getRelatedProjectCaseStudies(
     .slice(0, maxProjects)
     .map((item) => item.caseStudy);
 }
-

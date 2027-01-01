@@ -1,3 +1,4 @@
+import ConvexLogo from '@/components/svgs/ConvexLogo';
 import Appwrite from '@/components/technologies/Appwrite';
 import BootStrap from '@/components/technologies/BootStrap';
 import Bun from '@/components/technologies/Bun';
@@ -30,6 +31,7 @@ import Vercel from '@/components/technologies/Vercel';
 import Docker from '@/components/technologies/Docker';
 
 export const skillComponents = {
+  ConvexLogo,
   TypeScript,
   ReactIcon,
   NextJs,
@@ -154,6 +156,9 @@ export const skillsPageConfig = {
           href: 'https://expressjs.com/',
           component: 'ExpressJs',
         },
+        { name: 'Socket.IO', href: 'https://socket.io/', component: 'SocketIo' },
+        { name: 'Bun', href: 'https://bun.sh/', component: 'Bun' },
+        { name: 'Convex', href: 'https://www.convex.dev/', component: 'ConvexLogo' },
       ],
     },
     {

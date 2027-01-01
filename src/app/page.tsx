@@ -2,7 +2,7 @@ import ContactEmail from '@/components/contact/ContactEmail';
 import SectionHeading from '@/components/common/SectionHeading';
 import { Button } from '@/components/ui/button';
 import Container from '@/components/common/Container';
-import Blog from '@/components/landing/Blog';
+import Achievements from '@/components/landing/Achievements';
 import Hero from '@/components/landing/Hero';
 import Work from '@/components/landing/Projects';
 import Skills from '@/components/landing/Skills';
@@ -18,7 +18,7 @@ export default function page() {
     <Container className="min-h-screen pb-16 max-sm:px-2">
       <Hero />
       <Work />
-      <Blog />
+      <Achievements />
       <Skills />
       <Education />
       <LeetCode />

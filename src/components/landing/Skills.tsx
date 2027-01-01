@@ -10,7 +10,14 @@ import { Button } from '../ui/button';
 
 export default function Skills() {
   const { subHeading, heading } = skillsLandingConfig;
-  const { categories } = skillsPageConfig;
+  const categories = skillsPageConfig.categories
+    .filter(({ id }) => ['frontend', 'backend', 'database'].includes(id))
+    .map((category) => ({
+      ...category,
+      skills: category.skills.filter(({ name }) =>
+        !['HTML', 'CSS', 'Motion', 'shadcn/ui', 'Drizzle'].includes(name)
+      ),
+    }));
 
   return (
     <Container className="mt-20">

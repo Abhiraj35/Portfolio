@@ -22,7 +22,7 @@ export function ProjectNavigation({ previous, next }: ProjectNavigationProps) {
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Previous Project */}
-        <div className={`${next ? '' : 'md:col-span-2'}`}>
+        <div hidden={!previous} className={`${next ? '' : 'md:col-span-2'}`}>
           {previous ? (
             <Button
               variant="outline"
@@ -47,7 +47,7 @@ export function ProjectNavigation({ previous, next }: ProjectNavigationProps) {
         </div>
 
         {/* Next Project */}
-        <div className={`${previous ? '' : 'md:col-span-2'}`}>
+        <div hidden={!next} className={`${previous ? '' : 'md:col-span-2'}`}>
           {next ? (
             <Button
               variant="outline"

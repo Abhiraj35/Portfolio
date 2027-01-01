@@ -2,13 +2,10 @@ import NodeJs from '@/components/technologies/NodeJs';
 import JavaScript from '@/components/technologies/JavaScript';
 import ReactIcon from '@/components/technologies/ReactIcon';
 import Redis from '@/components/technologies/Redis';
-import TailwindCss from '@/components/technologies/TailwindCss';
 import TypeScript from '@/components/technologies/TypeScript';
 import { Project } from '@/types/project';
 import Bun from '@/components/technologies/Bun';
 import NextJs from '@/components/technologies/NextJs';
-import Shadcn from '@/components/technologies/Shadcn';
-import Pnpm from '@/components/technologies/Pnpm';
 import ConvexLogo from '@/components/svgs/ConvexLogo';
 import SocketIo from '@/components/technologies/SocketIo';
 
@@ -16,15 +13,13 @@ export const projects: Project[] = [
   {
     title: 'bextool',
     description:
-      'Open-source CLI with 10+ templates and 500+ npm downloads on day one.',
+      'A CLI for starting apps from 10+ templates. Smoke tests check that each generator produces a project.',
     image: '/project/bextool.webp',
     link: 'https://bextool.tech',
     github: 'https://github.com/bextool-cli/bextool',
     technologies: [
       { name: 'Node.js', icon: <NodeJs key="nodejs" /> },
       { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'React.js', icon: <ReactIcon key="react" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
     ],
     live: 'https://bextool.tech',
     details: false,
@@ -34,7 +29,7 @@ export const projects: Project[] = [
   {
     title: 'TypeWing',
     description:
-      'Typing races for up to 8 players, with live speed updates as they type.',
+      'Up to eight people race to type the same text. A Socket.IO server keeps time and checks each player’s progress.',
     image: '/project/typewing.webp',
     link: 'https://type-wing.vercel.app',
     github: 'https://github.com/Abhiraj35/TypeWing',
@@ -42,7 +37,6 @@ export const projects: Project[] = [
       { name: 'Next.js', icon: <NextJs key="nextjs" /> },
       { name: 'React.js', icon: <ReactIcon key="react" /> },
       { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
       { name: 'Socket.IO', icon: <SocketIo key="socketio" /> },
     ],
     live: 'https://type-wing.vercel.app',
@@ -53,17 +47,14 @@ export const projects: Project[] = [
   {
     title: 'InkHive',
     description:
-      'AI agents turn one topic into a blog post, newsletter, and social posts.',
+      'Separate agents research a topic, draft an article and adapt it into a newsletter and social posts.',
     image: '/project/inkhive.webp',
     link: 'https://ink-hive-pearl.vercel.app',
     github: 'https://github.com/Abhiraj35/InkHive',
     technologies: [
-      { name: 'Pnpm', icon: <Pnpm key="pnpm" /> },
       { name: 'Next.js', icon: <NextJs key="nextjs" /> },
       { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
       { name: 'Convex', icon: <ConvexLogo key="convex" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
-      { name: 'shadcn/ui', icon: <Shadcn key="shadcn" /> },
     ],
     live: 'https://ink-hive-pearl.vercel.app',
     details: false,
@@ -71,16 +62,15 @@ export const projects: Project[] = [
     isWorking: true,
   },
   {
-    title: 'Flux-Private Chat App',
+    title: 'Flux',
     description:
-      'Real-time chat with private rooms that expire after 10 minutes.',
+      'Join a private chat with a room ID. Rooms use Redis and expire after ten minutes.',
     image: '/project/flux.webp',
     link: 'https://flux-chat-app.vercel.app',
     github: 'https://github.com/Abhiraj35/Real-time-chat-app',
     technologies: [
       { name: 'Bun.js', icon: <Bun key="bun" /> },
       { name: 'TypeScript', icon: <TypeScript key="typescript" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
       { name: 'Redis', icon: <Redis key="redis" /> },
     ],
     live: 'https://flux-chat-app.vercel.app',
@@ -98,7 +88,6 @@ export const projects: Project[] = [
     technologies: [
       { name: 'React.js', icon: <ReactIcon key="react" /> },
       { name: 'JavaScript', icon: <JavaScript key="javascript" /> },
-      { name: 'Tailwind CSS', icon: <TailwindCss key="tailwindcss" /> },
     ],
     live: 'https://git-tutorials.netlify.app',
     details: false,

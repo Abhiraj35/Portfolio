@@ -97,7 +97,7 @@ export function ProjectCard({
           {/* Project Header - Title on left, Action Icons on right */}
           <div
             className={
-              row ? styles.heading : 'flex items-start justify-between gap-3'
+              row ? styles.heading : 'flex items-center justify-between gap-3'
             }
           >
             <ProjectLink
@@ -112,7 +112,7 @@ export function ProjectCard({
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground/70 transition-all duration-300 ease-out group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:text-primary" />
             </ProjectLink>
 
-            <div className="flex items-center gap-1 shrink-0 pt-0.5">
+            <div className="flex items-center gap-1 shrink-0">
               <TooltipLink
                 tooltip="View Website"
                 href={project.live || project.link}

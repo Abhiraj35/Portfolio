@@ -1,0 +1,41 @@
+---
+title: TypeWing
+description: How I kept an eight-player typing race running when a player refreshed the page.
+video: /project/typewing.mp4
+image: /project/typewing-demo.webp
+technologies: [Next.js, TypeScript, Socket.IO]
+github: https://github.com/Abhiraj35/TypeWing
+live: https://type-wing.vercel.app/race
+role: Full-stack developer
+status: completed
+featured: true
+isPublished: true
+---
+
+## One clock for eight keyboards
+
+Imagine two players on the last word of a race. One refreshes the browser. Should the race pause, should that player lose their place, or should they be able to catch up?
+
+I wanted the race to keep going. I split the work between a Next.js client that handles typing and a Socket.IO server that owns the room, countdown and start time. Both sides use the [same TypeScript event definitions](https://github.com/Abhiraj35/TypeWing/blob/0b12199920f8d3889e36d4c2f9547c1d421817f8/shared/types.ts).
+
+## Keeping a seat through a disconnect
+
+Refreshing creates a new socket. If I used the socket ID as the player ID, the returning player would look like a stranger. Instead, a seat has a stable player ID and a private token that lets the browser reclaim it.
+
+1. When the connection drops, the server marks the seat as reconnecting and holds it for **15 seconds**.
+2. A returning browser sends the room ID and resume token. The server attaches the new socket to the existing seat and sends the room state.
+3. If the race has started, the client receives the original timing information. Everyone else keeps racing.
+
+That choice has a cost. A disconnected player still occupies a slot in a full room. The grace period gives someone time to refresh while limiting how long a new player has to wait.
+
+## Checking a finish
+
+The browser reports progress, but the [server checks the numbers](https://github.com/Abhiraj35/TypeWing/blob/0b12199920f8d3889e36d4c2f9547c1d421817f8/server/game-logic.ts). For example, at the configured ceiling of 250 words per minute and five characters per word, a 125-character passage takes at least six seconds. A finish after two seconds fails that check.
+
+This catches implausible reports. It cannot prove a human typed every character.
+
+## What I tested
+
+The [Socket.IO integration tests](https://github.com/Abhiraj35/TypeWing/blob/0b12199920f8d3889e36d4c2f9547c1d421817f8/server/index.integration.test.ts) disconnect and reconnect real clients. They check that a returning player keeps the same ID, a second live connection takes over the seat, and an expired reservation frees a spot.
+
+The next thing I’d measure is how often players reconnect within 15 seconds. That would tell me whether the current window gives people enough time without keeping rooms full unnecessarily.

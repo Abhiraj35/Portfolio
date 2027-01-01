@@ -2,7 +2,7 @@
 .sky {
   position: relative;
   isolation: isolate;
-  height: clamp(6.5rem, 21vw, 9.5rem);
+  height: clamp(5.75rem, 19vw, 8rem);
   overflow: hidden;
   pointer-events: none;
   mask-image: linear-gradient(black 35%, #000d 54%, transparent 100%);
@@ -109,7 +109,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem 5cqi;
-  margin-top: 1.6rem;
+  margin-top: 1rem;
 }
 
 .details dd {
@@ -132,7 +132,7 @@
     grid-template-areas:
       'identity identity'
       'details portrait';
-    row-gap: 1.25rem;
+    row-gap: 0.625rem;
   }
 
   .name {
