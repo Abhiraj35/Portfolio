@@ -21,7 +21,7 @@ export const heroConfig = {
   buttons: [
     {
       variant: 'outline',
-      text: 'Résumé',
+      text: 'Resume',
       href: '/documents/resume.pdf',
       icon: 'CV',
     },

@@ -23,7 +23,7 @@ export default function Navbar() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Résumé (PDF, opens in a new tab)"
+                  aria-label="Resume (PDF, opens in a new tab)"
                 >
                   {label}
                 </a>
