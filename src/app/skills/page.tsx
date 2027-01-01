@@ -86,7 +86,7 @@ export default function SkillsPage() {
                   const Logo = skillComponents[component];
                   return (
                     <li key={component}>
-                      <a href={href}>
+                      <a href={href} target="_blank" rel="noopener noreferrer">
                         <span aria-hidden="true" data-logo={component}>
                           <Logo />
                         </span>

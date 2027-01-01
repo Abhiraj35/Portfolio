@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui/button';
 import type { ProjectCaseStudyFrontmatter } from '@/types/project';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { NewTabLink } from '../common/NewTabLink';
 import Github from '../svgs/Github';
 import Website from '../svgs/Website';
 
@@ -51,7 +52,7 @@ export function ProjectContent({ frontmatter, content }: ProjectContentProps) {
         />
       )}
       <div className="prose prose-neutral dark:prose-invert max-w-none mt-8 prose-headings:tracking-tight prose-a:underline-offset-4">
-        <MDXRemote source={content} />
+        <MDXRemote source={content} components={{ a: NewTabLink }} />
       </div>
     </article>
   );

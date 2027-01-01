@@ -1,4 +1,5 @@
 import Container from '@/components/common/Container';
+import ShiftCNLink from '@/components/common/ShiftCNLink';
 import Playground from '@/components/projects/Playground';
 import { ProjectList } from '@/components/projects/ProjectList';
 import { projects } from '@/config/Projects';
@@ -29,8 +30,7 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p className="text-secondary mt-3 text-base leading-relaxed text-pretty sm:text-lg">
-            I’m currently building{' '}
-            <a className="underline underline-offset-4" href="https://shiftui.vercel.app/">ShiftCN</a>,
+            I’m currently building <ShiftCNLink />,
             a registry of React components you can install with the shadcn CLI.
           </p>
         </header>

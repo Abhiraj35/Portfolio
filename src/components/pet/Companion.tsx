@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { ArrowUp, PawPrint, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import BackToTop from '../common/BackToTop';
 import { usePetGaze } from './usePetGaze';
 import { useRoamingPet } from './useRoamingPet';
 import Pet, { pets, type Species } from './Pet';
@@ -13,12 +14,18 @@ const species = Object.keys(pets) as Species[];
 
 export default function Companion() {
   const pathname = usePathname();
-  return pathname === '/resume' ? null : <RoamingCompanion />;
+  return (
+    <>
+      <BackToTop />
+      {pathname !== '/resume' && <RoamingCompanion />}
+    </>
+  );
 }
 
 function RoamingCompanion() {
   const [kind, setKind] = useState<Species>('cat');
   const [mode, setMode] = useState<'hidden' | 'idle' | 'menu'>('hidden');
+  const [justHidden, setJustHidden] = useState(false);
   const [roaming, setRoaming] = useState(true);
   const { panel, dock, action, score, left, target } = useRoamingPet(
     mode === 'idle',
@@ -47,17 +54,30 @@ function RoamingCompanion() {
     setMode('idle');
   }, []);
 
-  function save(value: Species | 'hidden') {
-    try {
-      localStorage.setItem(key, value === 'hidden' ? 'hidden:' + kind : value);
-    } catch {
-      /* Keep the current session usable. */
-    }
-  }
+  const save = useCallback(
+    (value: Species | 'hidden') => {
+      try {
+        localStorage.setItem(key, value === 'hidden' ? 'hidden:' + kind : value);
+      } catch {
+        /* Keep the current session usable. */
+      }
+    },
+    [kind],
+  );
   const close = useCallback(() => {
     setMode('idle');
     requestAnimationFrame(() => dock.current?.focus({ preventScroll: true }));
   }, [dock]);
+  const restore = useCallback(() => {
+    save(kind);
+    setJustHidden(false);
+    close();
+  }, [kind, save, close]);
+  useEffect(() => {
+    if (mode !== 'hidden' || !justHidden) return;
+    const timer = window.setTimeout(() => setJustHidden(false), 6000);
+    return () => clearTimeout(timer);
+  }, [mode, justHidden]);
   useEffect(() => {
     if (mode !== 'menu') return;
     function escape(e: KeyboardEvent) {
@@ -77,18 +97,26 @@ function RoamingCompanion() {
 
   if (mode === 'hidden')
     return (
-      <button
-        type="button"
-        className={styles.restore}
-        title="Show pet"
-        aria-label="Show pet"
-        onClick={() => {
-          save(kind);
-          close();
-        }}
-      >
-        <PawPrint size={17} />
-      </button>
+      <>
+        <button
+          type="button"
+          className={styles.restore}
+          title={`Bring ${pets[kind]} back`}
+          aria-label={`Bring ${pets[kind]} back`}
+          onClick={restore}
+        >
+          <PawPrint size={16} aria-hidden="true" />
+        </button>
+        {justHidden && (
+          <div className={styles.toast} role="status" aria-live="polite">
+            <PawPrint size={15} aria-hidden="true" />
+            <p>{pets[kind]} is taking a nap</p>
+            <button type="button" onClick={restore}>
+              Bring back
+            </button>
+          </div>
+        )}
+      </>
     );
 
   return (
@@ -209,9 +237,10 @@ function RoamingCompanion() {
             </button>
             <button
               type="button"
-              title="Restore from the paw in the footer"
+              title="Tap the paw in the corner to bring it back"
               onClick={() => {
                 save('hidden');
+                setJustHidden(true);
                 setMode('hidden');
               }}
             >

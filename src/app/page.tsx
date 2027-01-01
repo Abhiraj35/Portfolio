@@ -3,6 +3,7 @@ import SectionHeading from '@/components/common/SectionHeading';
 import { Button } from '@/components/ui/button';
 import Container from '@/components/common/Container';
 import Achievements from '@/components/landing/Achievements';
+import Components from '@/components/landing/Components';
 import Hero from '@/components/landing/Hero';
 import Work from '@/components/landing/Projects';
 import Skills from '@/components/landing/Skills';
@@ -18,6 +19,7 @@ export default function page() {
     <Container className="min-h-screen pb-16 max-sm:px-2">
       <Hero />
       <Work />
+      <Components />
       <Achievements />
       <Skills />
       <Education />

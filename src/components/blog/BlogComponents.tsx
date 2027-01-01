@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { NewTabLink } from '../common/NewTabLink';
 import React from 'react';
 
 import { CodeCopyButton } from './CodeCopyButton';
@@ -13,6 +14,7 @@ const contentImageDimensions: Record<string, { width: number; height: number }> 
   };
 
 export const BlogComponents = {
+  a: NewTabLink,
   // Override default image component
   img: ({
     src,

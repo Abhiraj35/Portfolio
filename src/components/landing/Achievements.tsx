@@ -20,7 +20,7 @@ export default function Achievements() {
           </p>
           <a
             className="mt-2 inline-flex items-center gap-1 text-sm underline underline-offset-4"
-            href="https://github.com/adityagarwal15/JobSync/pull/214"
+            href="https://github.com/adityagarwal15/JobSync/pull/214" target="_blank" rel="noopener noreferrer"
           >
             Merged pull request #214{' '}
             <ArrowUpRight size={14} aria-hidden="true" />

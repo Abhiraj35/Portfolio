@@ -24,20 +24,7 @@ const DIRECTIONS = [
   'down-right',
 ] as const;
 
-const REACTIONS = [
-  'blink',
-  'heart',
-  'sparkle',
-  'surprised',
-  'wink',
-  'bashful',
-  'sleepy',
-  'dizzy',
-  'delighted',
-] as const;
-
 type Direction = (typeof DIRECTIONS)[number];
-type Reaction = (typeof REACTIONS)[number];
 
 // Clockwise from the right, matching atan2 with y pointing down.
 const CLOCKWISE: Direction[] = [
@@ -55,21 +42,46 @@ const HYSTERESIS = 0.08;
 const DEAD_ZONE = 70;
 const TURN_MS = 110;
 
-const PAYOFFS: Reaction[] = ['heart', 'sparkle', 'delighted'];
-const BOOP_PAYOFF = 120;
-const BOOP_END = 560;
-const SQUASH_MS = 420;
-const DIZZY_AFTER = 4;
-const DIZZY_WINDOW = 1600;
-const DIZZY_END = 1100;
+const SUNGLASSES_MS = 2000;
 
-const SQUASH: Keyframe[] = [
-  { transform: 'scale(1, 1)', easing: 'ease-in' },
-  { transform: 'scale(1.10, 0.86)', offset: 0.18, easing: 'ease-out' },
-  { transform: 'scale(0.95, 1.08)', offset: 0.45, easing: 'ease-in-out' },
-  { transform: 'scale(1.03, 0.97)', offset: 0.72, easing: 'ease-in-out' },
-  { transform: 'scale(1, 1)' },
-];
+function Sunglasses() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 175 175"
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+      }}
+    >
+      <path
+        d="M55 87 48 89M120 87l7 2M82 89q5-4 11 0"
+        fill="none"
+        stroke="#100f11"
+        strokeWidth="4"
+      />
+      <g fill="#11141c" stroke="#08090d" strokeWidth="3" strokeLinejoin="round">
+        <path d="M53 83Q67 80 84 84L82 96Q80 104 72 104H65Q58 104 56 97Z" />
+        <path d="M122 83Q108 80 91 84L93 96Q95 104 103 104H110Q117 104 119 97Z" />
+      </g>
+      <path
+        d="M59 86Q67 84 80 87M95 87Q108 84 116 86"
+        stroke="#49576b"
+        strokeWidth="2"
+        fill="none"
+      />
+      <path
+        d="M62 95l7-8m-2 11 9-10m22 7 7-8m-2 11 9-10"
+        stroke="#afceef"
+        strokeWidth="2.4"
+        opacity=".65"
+      />
+    </svg>
+  );
+}
 
 // background-size 300% makes each cell a clean 0/50/100% step on both axes.
 function cell(index: number): CSSProperties {
@@ -92,8 +104,6 @@ const layer: CSSProperties = {
 export type MascotProps = {
   /** The 3x3 sheet of head directions. A served path, or an imported image. */
   directions: string;
-  /** The 3x3 sheet of expressions. */
-  reactions: string;
   size?: number;
   className?: string;
   style?: CSSProperties;
@@ -102,25 +112,18 @@ export type MascotProps = {
 };
 
 export function Mascot(props: MascotProps) {
-  const {
-    directions,
-    reactions,
-    size = 140,
-    className,
-    style,
-    label = 'mascot',
-  } = props;
+  const { directions, size = 140, className, style, label = 'mascot' } = props;
 
   const buttonRef = useRef<HTMLButtonElement>(null);
-  const squashRef = useRef<HTMLSpanElement>(null);
   const fadeLayerRef = useRef<HTMLSpanElement>(null);
-  const timersRef = useRef<number[]>([]);
-  const boopsRef = useRef({ count: 0, at: 0 });
+  const timer = useRef<number | undefined>(undefined);
   const directionRef = useRef<Direction>('center');
   const fadeIdRef = useRef(0);
   const [direction, setDirection] = useState<Direction>('center');
-  const [fade, setFade] = useState<{ from: Direction; id: number } | null>(null);
-  const [reaction, setReaction] = useState<Reaction | null>(null);
+  const [fade, setFade] = useState<{ from: Direction; id: number } | null>(
+    null,
+  );
+  const [wearingGlasses, setWearingGlasses] = useState(false);
 
   // The new direction is immediate; the outgoing head only dissolves over it.
   const turn = useCallback((next: Direction) => {
@@ -205,55 +208,24 @@ export function Mascot(props: MascotProps) {
     };
   }, [turn]);
 
-  useEffect(() => {
-    return () => {
-      timersRef.current.forEach(window.clearTimeout);
-    };
-  }, []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const boop = () => {
-    timersRef.current.forEach(window.clearTimeout);
-    timersRef.current = [];
-
-    const later = (ms: number, next: Reaction | null) => {
-      timersRef.current.push(window.setTimeout(() => setReaction(next), ms));
-    };
-
-    const now = Date.now();
-    const boops = boopsRef.current;
-    boops.count = now - boops.at < DIZZY_WINDOW ? boops.count + 1 : 1;
-    boops.at = now;
-
-    if (boops.count >= DIZZY_AFTER) {
-      boops.count = 0;
-      setReaction('dizzy');
-      later(DIZZY_END, null);
-    } else {
-      setReaction('blink');
-      later(BOOP_PAYOFF, PAYOFFS[(boops.count - 1) % PAYOFFS.length]);
-      later(BOOP_END, null);
-    }
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-
-    // Per-keyframe easing with the effect itself linear: an easing on the effect
-    // would reinterpret every offset and front-load the whole bounce.
-    squashRef.current?.getAnimations().forEach((animation) => animation.cancel());
-    squashRef.current?.animate(SQUASH, {
-      duration: SQUASH_MS,
-      easing: 'linear',
-    });
-  };
+  function showSunglasses() {
+    window.clearTimeout(timer.current);
+    setWearingGlasses(true);
+    timer.current = window.setTimeout(
+      () => setWearingGlasses(false),
+      SUNGLASSES_MS,
+    );
+  }
 
   // Inline styles so the file drops into any project without a CSS framework.
   return (
     <button
       ref={buttonRef}
       type="button"
-      onClick={boop}
-      aria-label={`Boop the ${label}`}
+      onClick={showSunglasses}
+      aria-label={`Put sunglasses on the ${label}`}
       className={className}
       style={{
         position: 'relative',
@@ -272,48 +244,27 @@ export function Mascot(props: MascotProps) {
       }}
     >
       <span
-        ref={squashRef}
+        aria-hidden="true"
         style={{
-          position: 'relative',
-          display: 'block',
-          width: '100%',
-          height: '100%',
-          transformOrigin: '50% 78%',
+          ...layer,
+          backgroundImage: `url(${directions})`,
+          ...cell(DIRECTIONS.indexOf(wearingGlasses ? 'center' : direction)),
         }}
-      >
-        <span style={{ position: 'absolute', inset: 0, opacity: reaction ? 0 : 1 }}>
-          <span
-            style={{
-              ...layer,
-              backgroundImage: `url(${directions})`,
-              ...cell(DIRECTIONS.indexOf(direction)),
-            }}
-          />
-          {/* Outgoing head dissolves quickly over the new one, without delaying the turn. */}
-          {fade && (
-            <span
-              key={fade.id}
-              ref={fadeLayerRef}
-              style={{
-                ...layer,
-                backgroundImage: `url(${directions})`,
-                ...cell(DIRECTIONS.indexOf(fade.from)),
-                opacity: 0,
-                pointerEvents: 'none',
-              }}
-            />
-          )}
-        </span>
-        {/* Always mounted so the sheet is fetched up front, never on the first click. */}
+      />
+      {!wearingGlasses && fade && (
         <span
+          key={fade.id}
+          ref={fadeLayerRef}
           style={{
             ...layer,
-            backgroundImage: `url(${reactions})`,
-            ...cell(reaction ? REACTIONS.indexOf(reaction) : 0),
-            opacity: reaction ? 1 : 0,
+            backgroundImage: `url(${directions})`,
+            ...cell(DIRECTIONS.indexOf(fade.from)),
+            opacity: 0,
+            pointerEvents: 'none',
           }}
         />
-      </span>
+      )}
+      {wearingGlasses && <Sunglasses />}
     </button>
   );
 }

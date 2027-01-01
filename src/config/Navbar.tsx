@@ -14,8 +14,8 @@ export const navbarConfig = {
       href: '/projects',
     },
     {
-      label: 'Resume ↗',
-      href: '/documents/resume.pdf',
+      label: 'Resume',
+      href: '/resume',
     },
   ] as NavItem[],
 };

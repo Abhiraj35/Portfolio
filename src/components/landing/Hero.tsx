@@ -7,6 +7,7 @@ import React from 'react';
 
 import Container from '../common/Container';
 import { Mascot } from '../common/Mascot';
+import ShiftCNLink from '../common/ShiftCNLink';
 import CV from '../svgs/CV';
 import { Button } from '../ui/button';
 import TechText from '../ui/tech-text/TechText';
@@ -52,7 +53,6 @@ export default function Hero() {
           <div className={styles.portrait}>
             <Mascot
               directions="/assets/mascots/abhiraj-directions.webp"
-              reactions="/assets/mascots/abhiraj-reactions.webp"
               size={256}
               label="Abhiraj Kumar mascot"
               style={{ width: '100%', height: '100%' }}
@@ -99,6 +99,10 @@ export default function Hero() {
             </Link>
             , a multiplayer typing platform built with Socket.IO.
           </p>
+          <p className="text-pretty">
+            I’m currently building <ShiftCNLink />, a registry of React
+            components you can install with the shadcn CLI.
+          </p>
           <p className="flex items-baseline gap-2.5 font-medium text-foreground text-pretty">
             <span
               aria-hidden="true"
@@ -120,10 +124,18 @@ export default function Hero() {
                 className="inset-shadow-indigo-500"
                 asChild
               >
-                <Link href={button.href}>
+                <a
+                  href={button.href}
+                  target={button.href.startsWith('/') ? undefined : '_blank'}
+                  rel={
+                    button.href.startsWith('/')
+                      ? undefined
+                      : 'noopener noreferrer'
+                  }
+                >
                   {Icon && <Icon />}
                   {button.text}
-                </Link>
+                </a>
               </Button>
             );
           })}
@@ -133,6 +145,12 @@ export default function Hero() {
                 key={link.name}
                 tooltip={link.name}
                 href={link.href}
+                target={link.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={
+                  link.href.startsWith('mailto:')
+                    ? undefined
+                    : 'noopener noreferrer'
+                }
                 aria-label={link.name}
                 className="inline-flex size-10 items-center justify-center rounded-xl text-secondary hover:bg-muted hover:text-foreground motion-safe:transition motion-safe:hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring"
               >
