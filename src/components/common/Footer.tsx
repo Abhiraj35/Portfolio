@@ -1,7 +1,5 @@
-import Companion from '../pet/Companion';
 import { footerConfig } from '@/config/Footer';
 import { socialLinks } from '@/config/Hero';
-import { ArrowUp } from 'lucide-react';
 
 import Container from './Container';
 import styles from './Footer.module.css';
@@ -22,6 +20,10 @@ export default function Footer() {
               <a
                 key={name}
                 href={href}
+                target={href.startsWith('mailto:') ? undefined : '_blank'}
+                rel={
+                  href.startsWith('mailto:') ? undefined : 'noopener noreferrer'
+                }
                 aria-label={name}
                 title={name}
                 className={styles.social}
@@ -29,10 +31,6 @@ export default function Footer() {
                 {icon}
               </a>
             ))}
-            <Companion />
-            <a href="#top" className={styles.top}>
-              Back to top <ArrowUp aria-hidden="true" size={14} />
-            </a>
           </div>
         </div>
       </Container>

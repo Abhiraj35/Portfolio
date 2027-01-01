@@ -22,7 +22,7 @@ export const heroConfig = {
     {
       variant: 'outline',
       text: 'Resume',
-      href: '/documents/resume.pdf',
+      href: '/resume',
       icon: 'CV',
     },
   ],

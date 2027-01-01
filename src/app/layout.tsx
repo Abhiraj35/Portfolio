@@ -1,4 +1,5 @@
 import Footer from '@/components/common/Footer';
+import Companion from '@/components/pet/Companion';
 import Navbar from '@/components/common/Navbar';
 import { ThemeProvider } from '@/components/common/ThemeProviders';
 import { generateMetadata as getMetadata, siteConfig } from '@/config/Meta';
@@ -119,6 +120,7 @@ export default function RootLayout({
             <Navbar />
             <main id="main-content">{children}</main>
             <Footer />
+            <Companion />
           </ReactLenis>
         </ThemeProvider>
       </body>

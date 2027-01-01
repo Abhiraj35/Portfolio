@@ -16,19 +16,6 @@ export default function Navbar() {
       <div className={styles.bar}>
         <nav aria-label="Primary" className={styles.links}>
           {navbarConfig.navItems.map(({ href, label }) => {
-            if (href.endsWith('.pdf')) {
-              return (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Resume (PDF, opens in a new tab)"
-                >
-                  {label}
-                </a>
-              );
-            }
             const active = pathname === href || pathname.startsWith(`${href}/`);
 
             const prefetch = () => {

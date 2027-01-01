@@ -1,0 +1,68 @@
+.reader {
+  max-width: 54rem;
+  margin: auto;
+  padding: 0 1rem 3rem;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: sticky;
+  z-index: 10;
+  top: 4.125rem;
+  background: var(--background);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  height: 4rem;
+
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.controls button:nth-child(2) {
+  min-width: 3.25rem;
+}
+.controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.controls button:enabled:hover {
+  background: var(--muted);
+}
+.viewport {
+  overflow-x: auto;
+  border-radius: 0.35rem;
+  box-shadow: 0 2px 20px #0001;
+}
+.viewport :global(.react-pdf__Document) {
+  width: max-content;
+  min-width: 100%;
+}
+.viewport :global(.react-pdf__Page) {
+  width: max-content;
+  margin: 0 auto;
+}
+.viewport :global(.react-pdf__Page) + :global(.react-pdf__Page) {
+  margin-top: 1rem;
+}
+@media (max-width: 420px) {
+  .reader {
+    padding-inline: 0.5rem;
+  }
+  .controls {
+    padding-left: 0.25rem;
+  }
+  .download {
+    margin-right: 0.25rem;
+  }
+}
