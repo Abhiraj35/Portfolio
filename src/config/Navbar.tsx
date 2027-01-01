@@ -10,16 +10,12 @@ export const navbarConfig = {
       href: '/',
     },
     {
-      label: 'Skills',
-      href: '/skills',
-    },
-    {
-      label: 'Blogs',
-      href: '/blog',
-    },
-    {
       label: 'Projects',
       href: '/projects',
+    },
+    {
+      label: 'Résumé ↗',
+      href: '/documents/resume.pdf',
     },
   ] as NavItem[],
 };

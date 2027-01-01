@@ -34,7 +34,7 @@ export const siteConfig = {
   name: heroConfig.name,
   title: 'Abhiraj Kumar — Portfolio',
   description:
-    'Portfolio of Abhiraj Kumar, a full-stack web developer building fast, accessible products with Next.js, TypeScript, and modern web tooling.',
+    'Portfolio of Abhiraj Kumar, a full-stack software engineer building developer tools and real-time web apps. Open to full-time roles.',
   url: resolveSiteUrl(),
   ogImage: '/meta/opengraph-image.jpg',
   author: {
@@ -61,7 +61,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   // Home page
   '/': {
     title: `${heroConfig.name} - ${heroConfig.title}`,
-    description: `${about.description} Explore my projects, experience, and technical expertise.`,
+    description: `${about.description} Explore my projects and open-source contributions.`,
     keywords: [
       'portfolio',
       'developer',
@@ -136,7 +136,7 @@ export const pageMetadata: Record<string, PageMeta> = {
   // Resume page
   '/resume': {
     title: 'Resume - Professional CV',
-    description: `View and download ${heroConfig.name}'s professional resume and CV. Technical skills, experience, and qualifications.`,
+    description: `View and download ${heroConfig.name}'s professional resume and CV. Projects, open-source contributions and education.`,
     keywords: [
       'resume',
       'cv',

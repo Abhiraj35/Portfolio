@@ -1,5 +1,6 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { ArrowUp, PawPrint, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { usePetGaze } from './usePetGaze';
@@ -11,6 +12,11 @@ const key = 'portfolio-companion';
 const species = Object.keys(pets) as Species[];
 
 export default function Companion() {
+  const pathname = usePathname();
+  return pathname === '/resume' ? null : <RoamingCompanion />;
+}
+
+function RoamingCompanion() {
   const [kind, setKind] = useState<Species>('cat');
   const [mode, setMode] = useState<'hidden' | 'idle' | 'menu'>('hidden');
   const [roaming, setRoaming] = useState(true);

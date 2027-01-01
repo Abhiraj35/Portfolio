@@ -1,0 +1,37 @@
+---
+title: bextool
+description: One command to start a project from 10+ templates. The package reached 500+ npm downloads in its first 24 hours.
+video: /project/bextool.mp4
+image: /project/bextool-demo.webp
+technologies: [Node.js, JavaScript, Clack]
+github: https://github.com/bextool-cli/bextool
+live: https://www.bextool.tech/
+role: CLI developer
+status: completed
+featured: true
+isPublished: true
+---
+
+## What belongs in a shared setup flow?
+
+A React app and a browser extension both need a project name. Only one needs a target browser and a list of permissions. Asking every developer every question would make the CLI slower than picking a starter by hand.
+
+I built a guided flow around that distinction. Run `npx bextool`, choose a category and a framework, then review the directory and settings before any files are written. The demo above creates a React + Vite starter and skips dependency installation.
+
+## Separating choices from file generation
+
+The [framework registry](https://github.com/bextool-cli/bextool/blob/cdcaa02a1ce49932c03a0b32ae3252cc833b9c20/src/config/frameworks.js) describes the defaults, extra prompts and generator for each starter. The [CLI](https://github.com/bextool-cli/bextool/blob/cdcaa02a1ce49932c03a0b32ae3252cc833b9c20/src/index.js) collects the answers, checks the destination and loads the selected generator.
+
+That split lets me exercise the generator without scripting a terminal session for each template. The trade-off is that generator tests can pass even when the interactive prompts supply the wrong values.
+
+## One template, sixteen combinations
+
+Browser extensions made a good stress test. The same generator supports Chrome, Firefox, Edge and Safari. For each browser, the [smoke suite](https://github.com/bextool-cli/bextool/blob/cdcaa02a1ce49932c03a0b32ae3252cc833b9c20/scripts/smoke-test.js) generates popup, content, background and full starters. It checks for the expected browser-specific manifest in each of those **16 outputs**.
+
+The suite also checks that generated directories contain files, package-based projects include a package.json, and npm, pnpm and Yarn users get nonempty next steps. The package runs these checks before publishing.
+
+## What I’d test next
+
+A manifest can exist and still have an invalid setting. I’d add schema checks and build a small sample of generated apps in CI. That would catch more failures without installing every template’s dependencies on every local run.
+
+[View bextool on npm](https://www.npmjs.com/package/bextool)

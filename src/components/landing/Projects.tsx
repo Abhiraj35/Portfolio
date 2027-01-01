@@ -9,7 +9,7 @@ import { Button } from '../ui/button';
 
 export default function Projects() {
   return (
-    <Container className="mt-20">
+    <Container className="mt-14">
       <SectionHeading subHeading="Featured" heading="Projects" />
 
       <ProjectList

@@ -3,13 +3,11 @@ import { ProjectContent } from '@/components/projects/ProjectContent';
 import { ProjectNavigation } from '@/components/projects/ProjectNavigation';
 import ArrowLeft from '@/components/svgs/ArrowLeft';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { siteConfig } from '@/config/Meta';
 import {
   getProjectCaseStudyBySlug,
   getProjectCaseStudySlugs,
   getProjectNavigation,
-  getRelatedProjectCaseStudies,
 } from '@/lib/project';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -79,7 +77,6 @@ export default async function ProjectCaseStudyPage({
   }
 
   const navigation = await getProjectNavigation(slug);
-  const relatedProjects = await getRelatedProjectCaseStudies(slug, 2);
   const { title, description, image, technologies, live } =
     caseStudy.frontmatter;
 
@@ -99,12 +96,12 @@ export default async function ProjectCaseStudyPage({
   };
 
   return (
-    <Container className="py-16">
+    <Container className="py-8 px-6 sm:px-8 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(projectSchema) }}
       />
-      <div className="space-y-12">
+      <div className="space-y-6">
         {/* Back Button */}
         <div>
           <Button variant="ghost" asChild className="group">
@@ -126,70 +123,6 @@ export default async function ProjectCaseStudyPage({
           previous={navigation.previous}
           next={navigation.next}
         />
-
-        {/* Related Projects */}
-        {relatedProjects.length > 0 && (
-          <div className="space-y-6">
-            <Separator />
-            <div className="space-y-6">
-              <h2 className="text-2xl font-semibold">Related Projects</h2>
-              <div className="grid gap-6 md:grid-cols-2">
-                {relatedProjects.map((project) => (
-                  <div
-                    key={project.slug}
-                    className="group rounded-lg border bg-card p-6 transition-colors hover:bg-muted/50"
-                  >
-                    <Link href={`/projects/${project.slug}`}>
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-lg font-semibold group-hover:text-primary">
-                            {project.frontmatter.title}
-                          </h3>
-                          <div className="text-xs">
-                            <div
-                              className={`inline-block rounded px-2 py-1 text-xs font-medium ${
-                                project.frontmatter.status === 'completed'
-                                  ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
-                                  : project.frontmatter.status === 'in-progress'
-                                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400'
-                                    : 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-400'
-                              }`}
-                            >
-                              {project.frontmatter.status
-                                .charAt(0)
-                                .toUpperCase() +
-                                project.frontmatter.status.slice(1)}
-                            </div>
-                          </div>
-                        </div>
-                        <p className="text-sm text-muted-foreground line-clamp-2">
-                          {project.frontmatter.description}
-                        </p>
-                        <div className="flex flex-wrap gap-1">
-                          {project.frontmatter.technologies
-                            .slice(0, 3)
-                            .map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded bg-muted px-2 py-1 text-xs"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          {project.frontmatter.technologies.length > 3 && (
-                            <span className="rounded bg-muted px-2 py-1 text-xs">
-                              +{project.frontmatter.technologies.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    </Link>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Back to Projects CTA */}
         <div className="text-center">
