@@ -1,4 +1,4 @@
 export const resumeConfig = {
-  // Self-hosted so the page never pulls in a third-party PDF viewer.
-  url: '/documents/resume.pdf',
+  // Bypass older copies cached for a week at the unversioned URL.
+  url: '/documents/resume.pdf?v=cbf1dd58',
 };

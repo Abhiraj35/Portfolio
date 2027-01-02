@@ -73,16 +73,6 @@ const nextConfig: NextConfig = {
           ],
         }),
       ),
-      {
-        // Resume PDF: rarely changes, cache for a week at the edge.
-        source: '/documents/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=604800, stale-while-revalidate=86400',
-          },
-        ],
-      },
     ];
   },
 };
